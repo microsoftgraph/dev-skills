@@ -1,19 +1,16 @@
-# msgraph-client-generator
-**Agency plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs.**
+# Dev Skills for Microsoft Graph
+[Agency](https://aka.ms/agency) plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using [Kiota](https://aka.ms/kiota). The skills contained in the plugin will identify the use case, determine the necessary API endpoints, generate a custom SDK, and write the application code to call the SDK.
 
-## Run
-Navigate to the directory where you can access `\msgraph-client-generator` folder
+## Run plugin
+Once inside agency, install the plugin.
 ```bash
-agency cp
+/plugin install <dev-skills path> 
 ```
-```bash
-/plugin install ./msgraph-client-generator 
-```
-Restart the copilot session so that the plugins are visible.
+Restart the copilot session so that the plugins and skills are visible.
 ```bash
 /plugin list
 ```
-Should have `msgraph-client-generator` in the output. 
+Should have `dev-skills` listed. 
 ```bash
 /skills list
 ```
@@ -24,10 +21,10 @@ Should include `endpoint-resolver`, `generate-sdk`, `identify-use-case`, and `wr
 Generate a new .NET console app that makes a user sign in interactively on the browser to then send an automatic email with modular microsoft graph sdk.
 ```
 
-## Testing
+## Testing Individual Skills
 Can use the `endpoint-resolver-tester` agent to test the `endpoint-resolver` skill. Inside agency, run
 ```bash
-\agent
+/agent
 ```
 and select `endpoint-resolver-tester` custom agent. Fire up the agent by writing 
 ```bash
