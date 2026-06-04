@@ -3,7 +3,7 @@ name: write-app-code
 description: Write the application code to call the generated SDK and perform the desired operations. Provide instructions on how to register the application in Azure AD, set up permissions, and run the application.
 ---
 
-# 4. Write application code
+# Write application code
 Write the application code to call the generated SDK and perform the desired operations.
 
 ## Packages
@@ -24,7 +24,5 @@ Write the application code to call the generated SDK and perform the desired ope
 |----------|---------|
 | C# | `Microsoft.Graph.Core` |
 
-## Graph 
-
-# 5. Give running instructions to user
+# Give running instructions to user
 Provide instructions on how to register the application in Azure AD (if it is a new project), set up the necessary permissions, and run the application with the generated SDK.

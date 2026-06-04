@@ -3,7 +3,7 @@ name: generate-sdk
 description: use Kiota to generate a minimal, purpose-built SDK for Microsoft Graph given the API endpoints.
 ---
 
-# 3. Generate API client code
+# Generate API client code
 Generate the client code with [Kiota](https://learn.microsoft.com/en-us/openapi/kiota/using). Make sure that Kiota is installed with
 ```bash
 kiota --version
@@ -33,3 +33,8 @@ kiota generate \
   --class-name GraphServiceClient \
   --namespace-name MyApp.GraphClient
 ```
+
+<!--
+## When done
+Call the `write-app-code` skill to continue.
+-->

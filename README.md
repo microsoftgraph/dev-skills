@@ -23,3 +23,13 @@ Should include `endpoint-resolver`, `generate-sdk`, `identify-use-case`, and `wr
 ```
 Generate a new .NET console app that makes a user sign in interactively on the browser to then send an automatic email with modular microsoft graph sdk.
 ```
+
+## Testing
+Can use the `endpoint-resolver-tester` agent to test the `endpoint-resolver` skill. Inside agency, run
+```bash
+\agent
+```
+and select `endpoint-resolver-tester` custom agent. Fire up the agent by writing 
+```bash
+run tests
+```
