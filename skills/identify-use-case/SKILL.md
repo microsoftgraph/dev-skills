@@ -17,10 +17,28 @@ First read the current folder for any existing projects or code that the user ha
 ## Existing project
 Determine language/framework, authentication context, authentication flow, and Graph version from the existing code. Ask user for which use case they want to add to their project.
 
-## New project
-Ask the user for all the items mentioned above. If the user is unsure about any of them, provide guidance and recommendations based on best practices. For example, if they are building a background service, recommend application permissions with client credentials flow. If they want to access user data while they are signed in, recommend delegated permissions with auth code flow. Create basic project scaffolding based on the language/framework they choose.
+For authentication flow, look for existing auth configuration or credential usage:
+|Language|Where to find it|
+|--------|----------------|
+|C#/.NET|`appsettings.json` (Azure AD section), `Startup.cs`/`Program.cs` (middleware), `worker` in `.csproj` (daemon), `host.json` (Azure Functions)|
 
-<!--
+## New project
+Ask the user about the items mentioned above, providing guidance and recommendations based on best practices.  Create basic project scaffolding based on the language/framework they choose.
+
+The following are best practices for authentication flow:
+|Phrasing|Recommendation|
+|--------|--------------|
+|Background service|`ClientSecretCredential` or `ClientCertificateCredential`|
+|Web app|`AuthorizationCodeCredential`|
+|CLI/IoT tool|`DeviceCodeCredential`|
+|Interactive/browser|`InteractiveBrowserCredential`|
+|Azure function|`ManagedIdentityCredential`|
+|On-behalf-of middle tier|`OnBehalfOfCredential`|
+|Script|`ClientSecretCredential` or `DeviceCodeCredential`|
+
+More documentation found at [Choose authentication providers](https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers?tabs=csharp)
+
+The following are best practices for API version policy.
+
 ## When done
 Call the `endpoint-resolver` skill to continue.
--->

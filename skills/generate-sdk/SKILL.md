@@ -33,7 +33,5 @@ Use the `kiota info` command to get the list of dependencies you need to add to 
 kiota info -d "https://aka.ms/graph/v1.0/openapi.yaml" -l <language>
 ```
 
-<!--
 ## When done
 Call the `write-app-code` skill to continue.
--->
