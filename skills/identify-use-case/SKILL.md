@@ -38,7 +38,10 @@ The following are best practices for authentication flow:
 
 More documentation found at [Choose authentication providers](https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers?tabs=csharp)
 
-The following are best practices for API version policy.
-
+The following are best practices for API version policy:
+|Policy|Recommendation|
+|------|--------------|
+|Default|Prefer `v1.0` for production and stable scenarios.|
+|Beta|Use `beta` only when required, and clearly communicate that APIs may change without notice.|
 ## When done
 Call the `endpoint-resolver` skill to continue.

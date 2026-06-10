@@ -30,10 +30,10 @@ Write the application code to call the generated SDK and perform the desired ope
 |GET full entity|`.GetAsync()`|
 |GET count of matching resources|`.GetAsync(config => { config.QueryParameters.Count = true; })`|
 |GET related resources|`.GetAsync(config => { config.QueryParameters.Expand = new String []{"relatedResource"}; })`|
-|GET filtered results|`GetAsync(config => { config.QueryParameters.Filter = "property eq 'value'"; })`|
-|GET formatted results|`.GetAsync(config => { config.QueryParameters.Format = "json"; })`|
+|GET filtered results|`.GetAsync(config => { config.QueryParameters.Filter = "property eq 'value'"; })`|
+|$format|Not supported by Microsoft Graph (responses are JSON). Use the `Accept` header only for endpoints that explicitly support alternate formats (for example, some reports).|
 |GET ordered results|`.GetAsync(config => { config.QueryParameters.OrderBy = new String []{"property asc"}; })`|
-|GET search results|`.GetAsync(config => { config.QueryParameters.Search = "\"searchTerm\""; })`|
+|GET search results|`.GetAsync(config => { config.QueryParameters.Search = "\"searchTerm\""; config.QueryParameters.Count = true; config.Headers.Add("ConsistencyLevel", "eventual"); })`|
 |GET selected properties|`.GetAsync(config => { config.QueryParameters.Select = new String []{"property1","property2"}; })`|
 |GET top results|`.GetAsync(config => { config.QueryParameters.Top = 10; })`|
 | POST (create) | `.PostAsync(entity)` |
@@ -58,7 +58,7 @@ Here are examples of scenarios:
 More documentation found at [Page through a collection using Microsoft Graph SDKs](https://learn.microsoft.com/en-us/graph/sdks/paging?tabs=csharp)
 
 ## Batching
-The Microsoft Graph SDK provide three classes to work with batch requests and responses.
+The Microsoft Graph SDK provides three classes to work with batch requests and responses.
 |Scenario|Pattern|
 |--------|-------|
 | Independent requests | `ToGetRequestInformation()` or `ToPostRequestInformation()` on object, `BatchRequestContentCollection(client).AddBatchRequestStepAsync(request)` |
@@ -87,8 +87,8 @@ Track changes to resources without having to read the full target resource. The 
 More documentation found at [Track changes with Microsoft Graph SDKs](https://learn.microsoft.com/en-us/graph/delta-query-overview)
 
 ## Change notifications through Webhooks
-Receive alerts when changes occur, without having to poll for changes. This skill only delivers notification through webhooks, let user know that Azure Event Hubs or Azure Event Grids are not in scope. The call pattern is the following:
-1. Have a publicly accesible, HTTPS-secured endpoint that is addressable via URL. If not present, provide instructions on how to set one up with Azure Functions or Azure App Service.
+Receive alerts when changes occur, without having to poll for changes. This skill only delivers notifications through webhooks; let the user know that Azure Event Hubs or Azure Event Grids are not in scope. The call pattern is the following:
+1. Have a publicly accessible, HTTPS-secured endpoint that is addressable via URL. If not present, provide instructions on how to set one up with Azure Functions or Azure App Service.
 2. Create subscription with `client.Subscriptions.PostAsync(subscription)` with the URL of the endpoint and the resource to subscribe to. When running, make sure that Graph returns a validation token.
 3. Use `client.Subscriptions.PatchAsync(request)` to renew subscription before expiration and `client.Subscriptions.DeleteAsync()` to delete subscription.
 4. To process the change notifications, parse the request body sent by Graph to the endpoint, and handle the notifications accordingly. Validate the `clientState` property to ensure the notification is from Graph.

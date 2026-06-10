@@ -9,6 +9,7 @@ Based on the use case and authentication context, determine the specific Microso
 - Permissions marked with 🔒 require admin consent.
 - Avoid `Directory.Read.All` and `Directory.ReadWrite.All` — these are very broad.
 - Document why each permission is needed — this helps admin consent decisions.
+- For beta endpoints, change the documentation URL from 1.0 to beta and check for any differences in permissions or endpoint structure.
 
 ## Steps to follow
 1. Check if the use case is listed in the tables below. If not, proceed.

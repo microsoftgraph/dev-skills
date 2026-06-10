@@ -26,11 +26,11 @@ kiota update --output <client path>
 ## New Project
 Run the following command, using `--include-path` for each endpoint that you want to include in the generated SDK. Make sure to specify the output path and other relevant parameters such as class name and namespace.
 ```bash
-kiota generate --language <csharp|python|typescript|java|go|php> --openapi https://aka.ms/graph/v1.0/openapi.yaml --include-path <path> --include-path <path> --output ./src/graph-client --class-name GraphServiceClient --namespace-name MyApp.GraphClient
+kiota generate --language <csharp|python|typescript|java|go|php> --openapi https://aka.ms/graph/<v1.0|beta>/openapi.yaml --include-path <path> --include-path <path> --output ./src/graph-client --class-name GraphServiceClient --namespace-name MyApp.GraphClient
 ```
 Use the `kiota info` command to get the list of dependencies you need to add to the project.
 ```bash
-kiota info -d "https://aka.ms/graph/v1.0/openapi.yaml" -l <language>
+kiota info -d "https://aka.ms/graph/<v1.0|beta>/openapi.yaml" -l <language>
 ```
 
 ## When done

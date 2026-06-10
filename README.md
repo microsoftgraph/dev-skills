@@ -2,11 +2,11 @@
 [Agency](https://aka.ms/agency) plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using [Kiota](https://aka.ms/kiota). The skills contained in the plugin will identify the use case, determine the necessary API endpoints, generate a custom SDK, and write the application code to call the SDK.
 
 ## Run plugin
-Once inside agency, install the plugin.
+Once inside Agency, install the plugin:
 ```bash
 /plugin install <dev-skills path> 
 ```
-Restart the copilot session so that the plugins and skills are visible.
+Restart the Copilot session so that the plugins and skills are visible.
 ```bash
 /plugin list
 ```
@@ -18,7 +18,7 @@ Should include `endpoint-resolver`, `generate-sdk`, `identify-use-case`, and `wr
 
 ## Sample Prompt
 ```
-Generate a new .NET console app that makes a user sign in interactively on the browser to then send an automatic email with modular microsoft graph sdk.
+Generate a new .NET console app that makes a user sign in interactively on the browser to then send an automatic email with modular Microsoft Graph SDK.
 ```
 
 ## Testing Individual Skills
