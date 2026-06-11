@@ -4,37 +4,34 @@ description: use Kiota to generate a minimal, purpose-built SDK for Microsoft Gr
 ---
 
 # Generate API client code
-Generate the client code with [Kiota](https://learn.microsoft.com/en-us/openapi/kiota/using). Make sure that Kiota is installed with
+Generate the client code with Kiota, whose documentation can be found [here](https://learn.microsoft.com/en-us/openapi/kiota/using). Make sure that Kiota is installed with
 ```bash
 kiota --version
 ```
-If not found, you can run
+If not found, you can install Kiota as a global .NET tool with the following command.
 ```bash
 dotnet tool install --global Microsoft.OpenApi.Kiota
 ```
-Then, use the command line to generate the client code with the appropriate parameters based on the API paths, models, and parameters identified in step 1.
+
+## API endpoints in Kiota
+Kiota takes in API paths in glob format, replacing `{id}` in the endpoint with `*`. For example, if the endpoint is `/me/todo/lists/{todoTaskListId}/tasks/{todoTaskId}/checklistItems`, you would run Kiota with `/me/todo/lists/*/tasks/*/checklistItems`.
+ 
 
 ## Existing Project
-Look for kiota-lock.json file in the existing project to determine which API paths/models/parameters are already included in the generated client. Edit the lock file to include the new paths/models/parameters that are needed for the new use case. Then run
+Look for `kiota-lock.json` file in the existing project, and use the `"includePatterns"` entry to determine which API paths are already included in the generated client. Add the new endpoints to the list of include patterns and run the following command in the project directory to update the generated client with the new endpoints.
 ```bash
-kiota update
+kiota update --output <client path>
 ```
 
 ## New Project
-Run the following command including all the appropriate arguments.
+Run the following command, using `--include-path` for each endpoint that you want to include in the generated SDK. Make sure to specify the output path and other relevant parameters such as class name and namespace.
 ```bash
-kiota generate \
-  --language <csharp|python|typescript|java|go|php> \
-  --openapi https://aka.ms/graph/v1.0/openapi.yaml \
-  --include-path <path> \
-  --include-path <path> \
-  --include-path <path> \
-  --output ./src/graph-client \
-  --class-name GraphServiceClient \
-  --namespace-name MyApp.GraphClient
+kiota generate --language <csharp|python|typescript|java|go|php> --openapi https://aka.ms/graph/<v1.0|beta>/openapi.yaml --include-path <path> --include-path <path> --output ./src/graph-client --class-name GraphServiceClient --namespace-name MyApp.GraphClient
+```
+Use the `kiota info` command to get the list of dependencies you need to add to the project.
+```bash
+kiota info -d "https://aka.ms/graph/<v1.0|beta>/openapi.yaml" -l <language>
 ```
 
-<!--
 ## When done
 Call the `write-app-code` skill to continue.
--->
