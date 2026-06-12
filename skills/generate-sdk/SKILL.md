@@ -14,7 +14,8 @@ dotnet tool install --global Microsoft.OpenApi.Kiota
 ```
 
 ## API endpoints in Kiota
-Kiota takes in API paths in glob format, replacing `{id}` in the endpoint with `*`. For example, if the endpoint is `/me/todo/lists/{todoTaskListId}/tasks/{todoTaskId}/checklistItems`, you would run Kiota with `/me/todo/lists/*/tasks/*/checklistItems`.
+- Kiota takes in API paths in glob format, replacing `{id}` in the endpoint with `*`. For example, if the endpoint is `/me/todo/lists/{todoTaskListId}/tasks/{todoTaskId}/checklistItems`, you would run Kiota with `/me/todo/lists/*/tasks/*/checklistItems`. 
+- `{path}/**` only generates sub-resource builders and omits the methods on the parent resource, so make sure to also include the parent resource path if you need those methods.
  
 
 ## Existing Project
@@ -24,7 +25,7 @@ kiota update --output <client path>
 ```
 
 ## New Project
-Run the following command, using `--include-path` for each endpoint that you want to include in the generated SDK. Make sure to specify the output path and other relevant parameters such as class name and namespace.
+Run the following command, using `--include-path` for each endpoint that you want to include in the generated SDK. Make sure to specify the output path and other relevant parameters such as class name and namespace. For any subsequent changes, use the `kiota update` command from above instead of regenerating the SDK.
 ```bash
 kiota generate --language <csharp|python|typescript|java|go|php> --openapi https://aka.ms/graph/<v1.0|beta>/openapi.yaml --include-path <path> --include-path <path> --output ./src/graph-client --class-name GraphServiceClient --namespace-name MyApp.GraphClient
 ```

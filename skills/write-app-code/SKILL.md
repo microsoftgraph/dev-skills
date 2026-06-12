@@ -4,7 +4,10 @@ description: Write the application code to call the generated SDK and perform th
 ---
 
 # Write application code
-Write the application code to call the generated SDK and perform the desired operations. Do not perform raw HTTP calls to the Microsoft Graph API; use the generated SDK for all interactions with Microsoft Graph.
+Write the application code to call the generated SDK and perform the desired operations. 
+- Use language-specific best practices for structuring the code, handling authentication, and making API calls.
+- Do not perform raw HTTP calls to the Microsoft Graph API; use the generated SDK for all interactions with Microsoft Graph.
+- Make sure to use asynchronous code (`async`/`await`) correctly (ex: run your entire async work in a single `asyncio.run()` call for Python)
 
 ## Packages
 **Authentication**
@@ -12,17 +15,21 @@ Write the application code to call the generated SDK and perform the desired ope
 |----------|---------|---------|
 | C# | `Microsoft.Identity.Client` (MSAL.NET) | Interactive, confidential client, device code flows |
 | C# | `Azure.Identity` | Managed identity, DefaultAzureCredential, cloud-native flows |
+| Python | `msal` | Core MSAL library for token acquisition |
+| Python | `azure-identity` | Cloud-native flows, managed identity, DefaultAzureCredential |
 
 **Kiota runtime**
 (this seems to come from kiota info command)
 | Language | Packages |
 |----------|----------|
 | C# | `Microsoft.Kiota.Abstractions`, `Microsoft.Kiota.Http.HttpClientLibrary`, `Microsoft.Kiota.Serialization.Json`, `Microsoft.Kiota.Authentication.Azure` |
+| Python | `microsoft-kiota-abstractions`, `microsoft-kiota-http`, `microsoft-kiota-serialization-json`, `microsoft-kiota-authentication-azure` |
 
 **Graph Core Helpers (for batching, page iteration, large file upload)**
 | Language | Package |
 |----------|---------|
 | C# | `Microsoft.Graph.Core` |
+| Python | `msgraph-core` |
 
 ## CRUD Operations and Query Parameters
 |Operation|Pattern|
@@ -109,9 +116,9 @@ Here is a list of common error handling and resilience patterns:
 This is a list of special patterns.
 |Scenario|Pattern|
 |--------|-------|
-| Calendar views | Requires `startDateTime` and `endDateTime` as mandatory params |
+| Calendar methods | Requires `startDateTime` and `endDateTime` as mandatory params, let user know about the range |
 | File/content download | Returns binary stream, not JSON; requires different response handling |
-| Teams messages | POST to channel/chat messages; requires specific permissions and delegation model |
+| Teams messages | POST to channel/chat messages; requires specific permissions and delegation model; include `user@odata.bind` as AdditionalData |
 | Reports | May return CSV instead of JSON; requires `Accept` header handling |
 | Long-running operations | Returns `202 Accepted` + `Location` header; requires polling for completion |
 | Excel workbook sessions | Requires session ID management for concurrent edits |
@@ -121,4 +128,8 @@ This is a list of special patterns.
 | Presence | Real-time data with subscription model; stale quickly without notifications |
 
 # Give running instructions to user
-Provide instructions on how to register the application in Azure AD (if it is a new project), set up the necessary permissions, and run the application with the generated SDK.
+Output detailed instructions on the following:
+1. Registering the application in Azure AD or finding the app registration
+2. Selecting the appropriate permissions
+3. Obtaining configuration settings needed for authentication (client ID, tenant ID, client secret or certificate)
+4. Running the application locally

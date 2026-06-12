@@ -21,6 +21,7 @@ For authentication flow, look for existing auth configuration or credential usag
 |Language|Where to find it|
 |--------|----------------|
 |C#/.NET|`appsettings.json` (Azure AD section), `Startup.cs`/`Program.cs` (middleware), `worker` in `.csproj` (daemon), `host.json` (Azure Functions)|
+|Python| `AZURE_CLIENT_SECRET` in `.env`, Flask/Django OAuth middleware, `azure.functions` imports|
 
 ## New project
 Ask the user about the items mentioned above, providing guidance and recommendations based on best practices.  Create basic project scaffolding based on the language/framework they choose.
