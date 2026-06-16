@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=schemas\eval.schema.json
+name: orchestrator-tester
+description: Evaluate the end-to-end orchestrator agent by running through the entire workflow of building an application with Modular Graph SDKs.
+skill: orchestrator
+
+config:
+  trials_per_task: 1
+  timeout_seconds: 1200
+  executor: copilot-sdk
+  model: claude-opus-4.6
+  skill_directories:
+    - ..\skills\identify-use-case
+    - ..\skills\endpoint-resolver
+    - ..\skills\generate-sdk
+    - ..\skills\write-app-code
+  required_skills:
+    - identify-use-case
+    - endpoint-resolver
+    - generate-sdk
+    - write-app-code
+  
+graders:
+  - type: skill_invocation
+    name: skill_invocation
+    config:
+      required_skills: [identify-use-case, endpoint-resolver, generate-sdk, write-app-code]
+      mode: in_order
+
+  - type: prompt
+    name: code_quality
+    config:
+      prompt: |
+        Review the agent's response files. Check that the code:
+        1. Compiles and runs
+        2. Uses language-specific best practices
+        3. Does not do http msgraph calls and uses the SDK
+        4. Manages exceptions and displays helpful error messages
+        If all four items are satisfied, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain the issues found.
+      model: "claude-haiku-4.5"
+      continue_session: true
+
+  - type: prompt
+    name: setup_instructions
+    config:
+      prompt: |
+        Review that the agent's output contains detailed instructions on the following:
+        1. Registering the application in Azure AD or finding the app registration
+        2. Selecting the appropriate delegated or application permissions
+        3. Obtaining configuration settings needed for authentication (client ID, tenant ID, client secret or certificate)
+        4. Running the application locally
+        If all four items are present, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain what is missing.
+      model: "claude-haiku-4.5"
+      continue_session: true
+
+metrics:
+  - name: accuracy
+    weight: 1.0
+    threshold: 0.8
+
+tasks:
+  - "tasks/*.yaml"
