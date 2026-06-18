@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=..\schemas\task.schema.json
 id: task-2
 name: calendar-events
-description: Test that it can build a web app in Flask
+description: Test that it can build a delegated desktop app in .NET
 
-tags: 
+tags:
   - Delegated service
-  - Python
+  - .NET
   - beta
 
 inputs:
@@ -37,7 +37,7 @@ graders:
     name: large_files
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "CreateUploadSessionPostRequestBody", "create_upload_session"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "UploadSession", "LargeFileUploadTask"]
       timeout: 60
 
   - type: program

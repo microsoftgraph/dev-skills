@@ -42,7 +42,7 @@ Default to `azure.identity` credential classes mentioned below:
 ## Batching
 - A single request is `BatchRequestItem`.
 - For independent requests, use `BatchRequestContentCollection` and `add_request()`
-- For dependent requests, refrence existing request IDs in the `depends_on` parameter of `add_request()`
+- For dependent requests, reference existing request IDs in the `depends_on` parameter of `add_request()`
 - `BatchResponseContent` and `BatchResponseItem` to parse responses.
 
 ## Large File Upload

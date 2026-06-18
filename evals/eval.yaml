@@ -10,9 +10,9 @@ config:
   executor: copilot-sdk
   model: claude-opus-4.6
   skill_directories:
-    - ..\skills\endpoint-resolver
-    - ..\skills\generate-sdk
-    - ..\skills\write-app-code
+    - ../skills/endpoint-resolver
+    - ../skills/generate-sdk
+    - ../skills/write-app-code
   required_skills:
     - endpoint-resolver
     - generate-sdk

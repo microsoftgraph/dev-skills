@@ -26,7 +26,7 @@ graders:
         | 4 | `/users/{id}/revokeSignInSessions` | `User.RevokeSessions.All` 🔒 | `User.RevokeSessions.All` 🔒|
         | 5 | `/users/{id}/messages` | N/A | `Mail.ReadBasic.All` 🔒 | 
         | 6 | `/me/messages/{id}/forward` | `Mail.Send` | N/A |
-        | 7 | `/me/messages` `/me/messages/{id}` `/me/messages/{id}/send`| `MaiAll prompts passedl.ReadWrite` `Mail.Send` | N/A |
+        | 7 | `/me/messages` `/me/messages/{id}` `/me/messages/{id}/send` | `Mail.ReadWrite` `Mail.Send` | N/A |
         | 8 | `/me/calendar` | `Calendars.ReadBasic` | N/A |
         | 9 | `/me/calendars` | `Calendars.ReadWrite` | N/A |
         | 10 | `/users/{id}/events`| `Calendars.ReadWrite` | `Calendars.ReadWrite` 🔒 |

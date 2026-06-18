@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=..\schemas\task.schema.json
 id: task-3
 name: channel-changes
-description: Test that it can build a delegated service in Flask
+description: Test that it can build a delegated service in .NET
 
-tags: 
+tags:
   - Delegated service
-  - Python
+  - .NET
   - v1
 
 inputs:

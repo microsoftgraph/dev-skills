@@ -22,11 +22,11 @@ Generate a new .NET background service named InactiveUsers that runs every hour 
 ```
 
 ## Evals with Waza
-Evals are conducted with [Waza](https://github.com/microsoft/waza). The `\evals` folder contains evaluation tasks, schemas, scripts, and results. Evals include unit tests for `endpoint-resolver` skill, as well as integration tests for the entire agent workflow.
+Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. Evals include unit tests for `endpoint-resolver` skill, as well as integration tests for the entire agent workflow.
 
 To run the evals on the entire agent workflow, use `waza run`:
 ```bash
-waza run evals\eval.yaml -v -o evals\claude-opus-4.7.json --model claude-opus-4.7
+waza run evals/eval.yaml -v -o evals/claude-opus-4.7.json --model claude-opus-4.7
 ```
 
 To view results on the web dashboard use `waza serve`:

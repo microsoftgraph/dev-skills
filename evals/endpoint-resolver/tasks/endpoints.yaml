@@ -22,7 +22,7 @@ inputs:
     14. Create a new teams channel in a team
     15. Read the messages on a teams chat of a specific user
     16. List all app installations within a teams chat
-    17. Update the properties of a group object|
+    17. Update the properties of a group object
     18. Delete a group
     19. Delete my todo item
     20. Create a checklist item list in my profile

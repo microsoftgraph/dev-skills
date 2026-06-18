@@ -5,7 +5,7 @@ description: Write the application code to call the generated SDK and perform th
 
 # Write application code 
 Write the application code to call the generated SDK and perform the desired operations. 
-- Fetch the `references\<language>.md` document to use language-specific best practices for structuring the code, handling authentication, and making API calls.
+- Fetch the `references/<LANGUAGE>.md` document (currently `CSHARP.md` or `PYTHON.md`) to use language-specific best practices for structuring the code, handling authentication, and making API calls.
 - Use the Kiota models as a source of truth, that is, always read the model files to obtain methods and attributes before referencing them.
 - Do not perform raw HTTP calls to the Microsoft Graph API; use the generated SDK for all interactions with Microsoft Graph.
 
@@ -15,9 +15,9 @@ Write the application code to call the generated SDK and perform the desired ope
 
 ## Error handling and resilience
 - Exception handling on Graph calls must be comprehensive:
-	- Catch `ODataError` first for Graph API errors.
-	- Catch operational exceptions next (network, filesystem, upload/chunking, timeout, cancellation, and runtime failures from helper functions).
-	- Add a final catch-all exception handler to avoid framework default error pages/tracebacks.
+  - Catch `ODataError` first for Graph API errors.
+  - Catch operational exceptions next (network, filesystem, upload/chunking, timeout, cancellation, and runtime failures from helper functions).
+  - Add a final catch-all exception handler to avoid framework default error pages/tracebacks.
 
 Here is a list of common error handling and resilience patterns:
 
@@ -81,10 +81,10 @@ Use the Kiota generated documents as the source of truth to find methods and att
 
 |Scenario|Link|
 |--------|-------|
-|Authentication|https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers?tabs=< csharp \| go \| java \| php \| python \| typescript >|
-|Query params | https://learn.microsoft.com/en-us/graph/query-parameters?tabs=< http \| csharp \| go \| java \| javascipt \| php \| powershell \| python > |
-| Paging | https://learn.microsoft.com/en-us/graph/sdks/paging?tabs=< csharp \| go \| java \| php \| typescript > |
-| Batching | https://learn.microsoft.com/en-us/graph/sdks/batch-requests?tabs=< csharp \| go \| java \| php \| typescript > |
-| Large files | https://learn.microsoft.com/en-us/graph/sdks/large-file-upload?tabs=< csharp \| go \| java \| php \| typescript > |
-| Delta Query | https://learn.microsoft.com/en-us/graph/delta-query-overview |
-| Webhooks | https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks?tabs=< http \| csharp \| go \| java \| javascipt \| php \| powershell \| python > |
+|Authentication|https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers|
+|Query params|https://learn.microsoft.com/en-us/graph/query-parameters|
+|Paging|https://learn.microsoft.com/en-us/graph/sdks/paging|
+|Batching|https://learn.microsoft.com/en-us/graph/sdks/batch-requests|
+|Large files|https://learn.microsoft.com/en-us/graph/sdks/large-file-upload|
+|Delta Query|https://learn.microsoft.com/en-us/graph/delta-query-overview|
+|Webhooks|https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks|
