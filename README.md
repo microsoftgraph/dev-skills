@@ -14,19 +14,22 @@ Should have `dev-skills` listed.
 ```bash
 /skills list
 ```
-Should include `endpoint-resolver`, `generate-sdk`, `identify-use-case`, and `write-app-code`.
+Should include `endpoint-resolver`, `generate-sdk`, and `write-app-code`.
 
 ## Sample Prompt
 ```
-Generate a new .NET console app that makes a user sign in interactively on the browser to then send an automatic email with modular Microsoft Graph SDK.
+Generate a new .NET background service named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days with modular Microsoft Graph SDKs.
 ```
 
-## Testing Individual Skills
-Can use the `endpoint-resolver-tester` agent to test the `endpoint-resolver` skill. Inside agency, run
+## Evals with Waza
+Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. Evals include unit tests for `endpoint-resolver` skill, as well as integration tests for the entire agent workflow.
+
+To run the evals on the entire agent workflow, use `waza run`:
 ```bash
-/agent
+waza run evals/eval.yaml -v -o evals/claude-opus-4.7.json --model claude-opus-4.7
 ```
-and select `endpoint-resolver-tester` custom agent. Fire up the agent by writing 
+
+To view results on the web dashboard use `waza serve`:
 ```bash
-run tests
+waza serve --results-dir evals
 ```

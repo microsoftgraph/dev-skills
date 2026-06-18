@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=..\schemas\task.schema.json
+id: task-3
+name: channel-changes
+description: Test that it can build a delegated service in .NET
+
+tags:
+  - Delegated service
+  - .NET
+  - v1
+
+inputs:
+  prompt: "Create a brand new modular ms graph single page application in dotnet that subscribes via webhooks to Teams channels. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the latest message, the sender's profile, and the team/channel metadata."
+
+graders:
+  - type: program
+    name: v1/beta
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      timeout: 60
+
+  - type: program
+    name: endpoints
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/teams/\\*/channels/\\*/messages/\\*", "/users/\\*", "/subscriptions"]
+      timeout: 60
+
+  - type: program
+    name: authentication
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "AuthorizationCodeCredential"]
+      timeout: 60
+
+  - type: program
+    name: batching
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "BatchRequestContent"]
+      timeout: 60
+
+  - type: program
+    name: webhooks
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Subscriptions.PostAsync", "clientState"]
+      timeout: 60
