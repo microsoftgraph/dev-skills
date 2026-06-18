@@ -19,10 +19,17 @@ dotnet tool install --global Microsoft.OpenApi.Kiota
  
 
 ## Existing Project
+### Already Using Kiota
 Look for `kiota-lock.json` file in the existing project, and use the `"includePatterns"` entry to determine which API paths are already included in the generated client. Add the new endpoints to the list of include patterns and run the following command in the project directory to update the generated client with the new endpoints.
 ```bash
 kiota update --output <client path>
 ```
+### Migration from Packaged SDKs
+If the project currently uses `Microsoft.Graph`, `msgraph-sdk-python`, or `@microsoft/microsoft-graph-client`:
+1. Identify which Graph endpoints the existing code calls.
+2. Remove the full SDK package.
+3. Use `kiota generate` for those same paths. 
+
 
 ## New Project
 Run the following command, using `--include-path` for each endpoint that you want to include in the generated SDK. Make sure to specify the output path and other relevant parameters such as class name and namespace. For any subsequent changes, use the `kiota update` command from above instead of regenerating the SDK.

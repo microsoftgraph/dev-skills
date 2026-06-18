@@ -26,14 +26,12 @@ graders:
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/users"]
       timeout: 60
 
-  - type: file
+  - type: program
     name: authentication
     config:
-      content_patterns:
-        - path: "InactiveUsers/Program.cs"
-          must_match:
-            - "ClientSecretCredential"
-            - "AzureIdentityAuthenticationProvider"
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "ClientSecretCredential", "AzureIdentityAuthenticationProvider" ]
+      timeout: 60
 
   - type: program
     name: query_parameters
@@ -46,5 +44,5 @@ graders:
     name: pagination
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "OdataNextLink"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "(PageIterator|OdataNextLink)"]
       timeout: 60

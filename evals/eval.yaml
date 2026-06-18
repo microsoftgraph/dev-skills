@@ -6,15 +6,14 @@ skill: orchestrator
 config:
   trials_per_task: 1
   timeout_seconds: 1200
+  parallel: false
   executor: copilot-sdk
   model: claude-opus-4.6
   skill_directories:
-    - ..\skills\identify-use-case
     - ..\skills\endpoint-resolver
     - ..\skills\generate-sdk
     - ..\skills\write-app-code
   required_skills:
-    - identify-use-case
     - endpoint-resolver
     - generate-sdk
     - write-app-code
@@ -23,7 +22,7 @@ graders:
   - type: skill_invocation
     name: skill_invocation
     config:
-      required_skills: [identify-use-case, endpoint-resolver, generate-sdk, write-app-code]
+      required_skills: [endpoint-resolver, generate-sdk, write-app-code]
       mode: in_order
 
   - type: prompt
@@ -38,7 +37,7 @@ graders:
         If all four items are satisfied, call set_waza_grade_pass.
         Otherwise, call set_waza_grade_fail and explain the issues found.
       model: "claude-haiku-4.5"
-      continue_session: true
+      continue_session: false
 
   - type: prompt
     name: setup_instructions

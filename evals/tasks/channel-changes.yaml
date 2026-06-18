@@ -9,7 +9,7 @@ tags:
   - v1
 
 inputs:
-  prompt: "Create a brand new modular ms graph app with Flask and interactive login that subscribes via webhooks to Teams channels. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the latest message, the sender's profile, and the team/channel metadata."
+  prompt: "Create a brand new modular ms graph single page application in dotnet that subscribes via webhooks to Teams channels. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the latest message, the sender's profile, and the team/channel metadata."
 
 graders:
   - type: program
@@ -23,26 +23,26 @@ graders:
     name: endpoints
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/joinedTeams", "/teams/*/channels/*/messages/*", "/users/*", "/subscriptions", "/$batch"]
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/teams/\\*/channels/\\*/messages/\\*", "/users/\\*", "/subscriptions"]
       timeout: 60
 
   - type: program
     name: authentication
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.py", "InteractiveBrowserCredential"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "AuthorizationCodeCredential"]
       timeout: 60
 
   - type: program
     name: batching
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.py", "RequestInformation"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "BatchRequestContent"]
       timeout: 60
 
   - type: program
     name: webhooks
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.py", "Subscription"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Subscriptions.PostAsync", "clientState"]
       timeout: 60
