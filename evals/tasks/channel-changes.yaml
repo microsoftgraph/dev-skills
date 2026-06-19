@@ -9,7 +9,7 @@ tags:
   - v1
 
 inputs:
-  prompt: "Create a brand new modular ms graph single page application in dotnet that subscribes via webhooks to Teams channels. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the latest message, the sender's profile, and the team/channel metadata."
+  prompt: "Create a brand new modular ms graph web app in dotnet that subscribes via webhooks to any Teams channel. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the latest message, the sender's profile, and the team/channel metadata."
 
 graders:
   - type: program
@@ -30,7 +30,7 @@ graders:
     name: authentication
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "AuthorizationCodeCredential"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "(ClientSecretCredential|ClientCertificateCredential)"]
       timeout: 60
 
   - type: program

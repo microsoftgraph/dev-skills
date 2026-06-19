@@ -8,6 +8,7 @@ Write the application code to call the generated SDK and perform the desired ope
 - Fetch the `references/<LANGUAGE>.md` document (currently `CSHARP.md` or `PYTHON.md`) to use language-specific best practices for structuring the code, handling authentication, and making API calls.
 - Use the Kiota models as a source of truth, that is, always read the model files to obtain methods and attributes before referencing them.
 - Do not perform raw HTTP calls to the Microsoft Graph API; use the generated SDK for all interactions with Microsoft Graph.
+- For server-side apps and APIs, use structured logging instead of console prints.
 
 ## Authentication
 - Use the authentication provider packages and classes; do not create custom wrapper credential classes.
@@ -15,9 +16,11 @@ Write the application code to call the generated SDK and perform the desired ope
 
 ## Error handling and resilience
 - Exception handling on Graph calls must be comprehensive:
-  - Catch `ODataError` first for Graph API errors.
-  - Catch operational exceptions next (network, filesystem, upload/chunking, timeout, cancellation, and runtime failures from helper functions).
-  - Add a final catch-all exception handler to avoid framework default error pages/tracebacks.
+	- Catch `ODataError` first for Graph API errors.
+	- Catch operational exceptions next (network, filesystem, upload/chunking, timeout, cancellation, and runtime failures from helper functions).
+	- Add a final catch-all exception handler to avoid framework default error pages/tracebacks.
+- Always catch specific exception types and log handled exceptions at an appropriate level.
+- Never expose raw exception messages or stack traces to callers or end users.
 
 Here is a list of common error handling and resilience patterns:
 
@@ -41,12 +44,14 @@ Here is a list of common error handling and resilience patterns:
 ## Batching requests
 - Use the request builder, build the batch, execute requests, deserialize response based on known return type.
 - Use `ToGetRequestInformation()` or `ToPostRequestInformation()` on object
-- To deserialize collections, use `CollectionResponse` class.
+- To deserialize collections, use SDK types.
 
 ## Large file upload
 - Create upload session post request body, create upload session, initiate a large file upload, and upload in chunks.
+- Always pair the upload session with the SDK chunk uploader type. 
 - Path for OneDrive is `{client}.Drives.Item.Items.Item.CreateUploadSession`
 - Path for Outlook is `{client}.Me.Messages.Item.Attachments.CreateUploadSession`
+- Never use `HttpClient` or `HttpRequestMessage` to upload chunks directly to the upload session URL. Use the respective SDK class.
 
 ## Change Tracking with Delta Queries
 Track changes to resources without having to read the full target resource. The call pattern is the following:

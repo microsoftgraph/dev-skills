@@ -22,6 +22,7 @@ Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` 
 |Username Password| `UsernamePasswordCredential`|
 
 ## Error handling
+- Use `ILogger<T>` for logging errors instead of `Console.WriteLine`.
 - Catch `ODataError` for Graph API failures.
 - Catch `ArgumentException` for invalid credential inputs during startup.
 - Catch `CredentialUnavailableException` and `AuthenticationFailedException` from `Azure.Identity`.
@@ -42,11 +43,11 @@ Use `PageIterator<T>` from `Microsoft.Graph.Core.Tasks` to iterate through paged
 Use the classes from `Microsoft.Graph.Core.Requests`
 - For independent requests, use `BatchRequestContentCollection` and `AddBatchRequestStepAsync(request)`
 - For dependent requests, use `BatchRequestContentCollection` and `AddBatchRequestStep(request, dependency array)`
+- Parse responses with `BatchResponseContent` and `BatchResponseItem`.
 
 ## Large File Upload
-Use the classes from `Microsoft.Graph.Core.Tasks` and `Microsoft.Graph.Core.Upload`
-- `UploadSession`
-- `LargeFileUploadTask<T>`
+- `UploadSession` from `Microsoft.Graph.Core.Upload` to create and manage the upload session
+- `LargeFileUploadTask<T>` from `Microsoft.Graph.Core.Tasks` to handle chunking, retries, and authentication automatically.
 
 ## Webhooks
 - `client.Subscriptions.PostAsync(subscription)` must return a validation token.

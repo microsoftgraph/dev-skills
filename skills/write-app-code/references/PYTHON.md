@@ -23,6 +23,7 @@ Default to `azure.identity` credential classes mentioned below:
 |Username Password| `UsernamePasswordCredential`|
 
 ## Error handling
+- Use the standard `logging` module for logging errors instead of `print()`.
 - `except ODataError` for Graph API failures.
 - `except (RuntimeError, OSError, IOError, TimeoutError)` for helper/runtime, filesystem, and timeout failures.
 - `except requests.RequestException` when using `requests` for upload/session-related HTTP calls.

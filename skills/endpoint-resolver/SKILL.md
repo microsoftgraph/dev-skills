@@ -101,6 +101,3 @@ Further documentation found at [To Do API](https://learn.microsoft.com/en-us/gra
 - [Security](https://learn.microsoft.com/en-us/graph/api/resources/security-api-overview?view=graph-rest-1.0)
 - [Planner](https://learn.microsoft.com/en-us/graph/api/resources/planner-overview?view=graph-rest-1.0)
 - [Workbooks and Charts](https://learn.microsoft.com/en-us/graph/api/resources/excel?view=graph-rest-1.0)
-
-## When done
-Call the `generate-sdk` skill to continue.
