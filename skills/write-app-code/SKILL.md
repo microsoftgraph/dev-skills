@@ -35,6 +35,7 @@ Here is a list of common error handling and resilience patterns:
 - Use `select` to limit the properties returned by a query to those needed by the app.
 - To search, do not use query params; instead, use `POST /search/query` with a complex request body.
 - For resources that derive from directory objects, `$count` needs an advanced query. Need to set explicitly `Headers.Add("ConsistencyLevel", "eventual")` for subsequent pages.
+- Not all generated query parameter fields are accepted by every endpoint — check the API reference for supported params
 
 ## Pagination
 - The `PageIterator` class handles enumerating the current page and requesting subsequent pages automatically. 
@@ -62,9 +63,10 @@ Track changes to resources without having to read the full target resource. The 
 
 ## Change notifications through Webhooks
 Receive alerts when changes occur, without having to poll for changes. The call pattern is the following:
-- Have a publicly accessible, HTTPS-secured endpoint that is addressable via URL. If not present, provide instructions on how to set one up with Azure Functions or Azure App Service.
+- Have a publicly accessible, HTTPS-secured endpoint that is addressable via URL. If not present, ask user for the following options and provide setup instructions: ngrok, Azure Functions, Azure App Service, and dev tunnels.
 - Create subscription and obtain a validation token.
 - Validate the `clientState` property to ensure the notification is from Graph.
+- If running behind a tunnel, remove `UseHttpsRedirection`
 
 ## Special Patterns
 This is a list of special patterns.
@@ -72,7 +74,7 @@ This is a list of special patterns.
 |--------|-------|
 | Calendar methods | Requires `startDateTime` and `endDateTime` as mandatory params, let user know about the range |
 | File/content download | Returns binary stream, not JSON; requires different response handling |
-| Teams messages | POST to channel/chat messages; requires specific permissions and delegation model; include `user@odata.bind` as AdditionalData |
+| Teams messages | POST to channel/chat messages; requires specific permissions and delegation model; include `user@odata.bind` as AdditionalData; channel messages ordered by default |
 | Reports | May return CSV instead of JSON; requires `Accept` header handling |
 | Long-running operations | Returns `202 Accepted` + `Location` header; requires polling for completion |
 | Excel workbook sessions | Requires session ID management for concurrent edits |

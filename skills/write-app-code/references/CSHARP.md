@@ -3,8 +3,8 @@
 ## Packages
 | Package | Purpose |
 |---------|---------|
-| `Microsoft.Identity.Client` (MSAL.NET) | Interactive, confidential client, device code flows |
 | `Azure.Identity` | Managed identity, DefaultAzureCredential, cloud-native flows |
+| `Microsoft.Identity.Client` (MSAL.NET) | Interactive, confidential client, device code flows |
 | `Microsoft.Kiota.Abstractions`, `Microsoft.Kiota.Http.HttpClientLibrary`, `Microsoft.Kiota.Serialization.Json`, `Microsoft.Kiota.Authentication.Azure` | Kiota runtime |
 | `Microsoft.Graph.Core` | Helpers for batching, page iteration, large file upload |
 
@@ -35,15 +35,23 @@ Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` 
  ```
 
 ## Pagination
-Use `PageIterator<T>` from `Microsoft.Graph.Core.Tasks` to iterate through paged results.
+Use `PageIterator<T>` from `Microsoft.Graph.Core.Tasks`
 - `PageIterator.CreatePageIterator()` and can use methods like `IterateAsync()` and `ResumeAsync()`.
 - Alternatively, use `.WithUrl({object}.OdataNextLink).GetAsync()` to manually request subsequent pages.
 
 ## Batching
 Use the classes from `Microsoft.Graph.Core.Requests`
-- For independent requests, use `BatchRequestContentCollection` and `AddBatchRequestStepAsync(request)`
-- For dependent requests, use `BatchRequestContentCollection` and `AddBatchRequestStep(request, dependency array)`
-- Parse responses with `BatchResponseContent` and `BatchResponseItem`.
+
+| Class | Constructor | Notes |
+|-------|-------------|-------|
+| `BatchRequestContentCollection` |  `(IRequestAdapter)` | Not  `GraphServiceClient`. Register  `IRequestAdapter` as a separate singleton in DI  — it is `internal` on `BaseRequestBuilder`. |
+| `BatchRequestBuilder` | `(IRequestAdapter)` |  Executes the batch via `.PostAsync(collection,  cancellationToken)` |
+
+| Method | Signature | Notes |
+|--------|-----------|-------|
+| `AddBatchRequestStepAsync` |  `(RequestInformation) → Task<string>` | Returns  a request ID. No `CancellationToken` overload.  |
+| `GetResponsesStatusCodesAsync` | `() →  Task<Dictionary<string, HttpStatusCode>>` |  Call this before `GetResponseByIdAsync` to  identify which item failed. |
+| `GetResponseByIdAsync<T>` | `(string  requestId) → Task<T>` | `T` must be `IParsable,  new()`. Throws `ServiceException` on non-2xx  without status context. |
 
 ## Large File Upload
 - `UploadSession` from `Microsoft.Graph.Core.Upload` to create and manage the upload session

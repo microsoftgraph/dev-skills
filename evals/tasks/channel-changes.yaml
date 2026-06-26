@@ -9,7 +9,7 @@ tags:
   - v1
 
 inputs:
-  prompt: "Create a brand new modular ms graph web app in dotnet that subscribes via webhooks to any Teams channel. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the latest message, the sender's profile, and the team/channel metadata."
+  prompt: "Create a brand new modular ms graph console app in dotnet that subscribes via webhooks to the channels contained in the team. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
 
 graders:
   - type: program
@@ -37,7 +37,7 @@ graders:
     name: batching
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "BatchRequestContent"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "BatchRequestContent", "GetResponseById"]
       timeout: 60
 
   - type: program

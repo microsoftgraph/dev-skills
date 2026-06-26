@@ -40,6 +40,7 @@ The following are best practices for authentication flow:
 |Web API|On Behalf Of (delegated) or Client Credentials (app)|
 |Desktop app| Interactive or Integrated Windows or Resource Owner or Device Code (all delegated)|
 |Mobile App| Interactive (delegated)|
+|Teams App| Agents Toolkit default auth|
 
 If not sure, make user select from viable options.
 
@@ -49,7 +50,7 @@ The following are best practices for API version policy:
 |Default|Prefer `v1.0` for production and stable scenarios.|
 |Beta|Use `beta` only when required, and clearly communicate that APIs may change without notice.|
 
-Once these things are known, create basic project scaffolding based on the language/framework they choose.
+Once these things are known, create basic project scaffolding based on the language/framework. Use vscode extensions or template commands if needed.
 
 Before moving on, summarize the chosen project characteristics in one short section:
 - project type/framework
@@ -72,7 +73,7 @@ Call `write-app-code` skill exactly once after `generate-sdk` completes. Pass th
 
 # 5. Provide instructions
 Provide the setup and running instructions, responding with all four sections below. Do not skip any sections, even if mentioned previously.
-1. Register the application in Azure AD
+1. Register the application in Azure AD and register the endpoint if using webhooks
 2. Select and consent to permissions
-3. Obtain authentication configuration
+3. Obtain authentication configuration, including object id if needed
 4. Run the application locally

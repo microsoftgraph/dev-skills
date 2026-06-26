@@ -35,7 +35,6 @@ graders:
         3. Does not do http msgraph calls and uses the SDK
         4. Manages exceptions and displays helpful error messages
         Use the existing session output and workspace files from the evaluated run.
-        Do not ask for extra input.
         If all four items are satisfied, call set_waza_grade_pass.
         Otherwise, call set_waza_grade_fail and explain the issues found.
         You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.

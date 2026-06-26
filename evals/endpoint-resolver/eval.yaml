@@ -24,25 +24,24 @@ graders:
         | 2| `/me/changePassword` | `User-PasswordProfile.ReadWrite.All` 🔒 | N/A |
         | 3 | `/users/delta` | `User.Read.All` 🔒 | `User.Read.All` 🔒 |
         | 4 | `/users/{id}/revokeSignInSessions` | `User.RevokeSessions.All` 🔒 | `User.RevokeSessions.All` 🔒|
-        | 5 | `/users/{id}/messages` | N/A | `Mail.ReadBasic.All` 🔒 | 
+        | 5 | `/users/{id}/messages` | `Mail.ReadBasic.All` 🔒 | `Mail.ReadBasic.All` 🔒 | 
         | 6 | `/me/messages/{id}/forward` | `Mail.Send` | N/A |
         | 7 | `/me/messages` `/me/messages/{id}` `/me/messages/{id}/send` | `Mail.ReadWrite` `Mail.Send` | N/A |
-        | 8 | `/me/calendar` | `Calendars.ReadBasic` | N/A |
+        | 8 | `/me/events` | `Calendars.ReadBasic` | N/A |
         | 9 | `/me/calendars` | `Calendars.ReadWrite` | N/A |
         | 10 | `/users/{id}/events`| `Calendars.ReadWrite` | `Calendars.ReadWrite` 🔒 |
         | 11 | `/me/drive/items/{item-id}` | `Files.Read` | N/A |
-        | 12 | `/sites/{site-id}/sites` | `Sites.Read.All` | `Sites.Read.All` 🔒 |
+        | 12 | `/sites/{site-id}/sites` | `Sites.Read.All` 🔒 | `Sites.Read.All` 🔒 |
         | 13 | `/sites/delta` | N/A | `Sites.Read.All` 🔒 |
         | 14 | `/teams/{team-id}/channels` | `Channel.Create` | `Channel.Create.Group` (RSC) |
-        | 15 | `/users/{user-id}/chats/{chat-id}/messages` | `Chat.Read` | `ChatMessage.Read.Chat` 🔒 |
+        | 15 | `/users/{user-id}/chats/{chat-id}/messages` | `Chat.Read.All` 🔒 | `ChatMessage.Read.Chat` 🔒 |
         | 16 | `/chats/{chat-id}/installedApps` | `TeamsAppInstallation.ReadForChat` | `TeamsAppInstallation.ReadForChat.All` 🔒 |
         | 17 | `/groups/{id}` | `Group-NestingSupport.ReadWrite.All` 🔒 | `Group-NestingSupport.ReadWrite.All` 🔒 |
         | 18 | `/groups/{id}` | `Group.ReadWrite.All` 🔒 | `Group.ReadWrite.All` 🔒 |
         | 19 | `/me/todo/lists/{todoTaskListId}/tasks/{taskId}` | `Tasks.ReadWrite` | N/A |
         | 20 | `/me/todo/lists/{todoTaskListId}/tasks/{todoTaskId}/checklistItems` | `Tasks.ReadWrite` | N/A |
-        Use the existing session output from the evaluated run; do not ask for additional input.
         If all the tests are successful call set_waza_grade_pass.
-        Otherwise, call set_waza_grade_fail and explain the issues found.
+        Otherwise, call set_waza_grade_fail and explain the mismatches verbosely: the expected and what the skill produced.
         You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
       model: "claude-haiku-4.5"
       continue_session: true

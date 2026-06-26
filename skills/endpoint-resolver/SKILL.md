@@ -10,22 +10,23 @@ Based on the use case and authentication context, determine the specific Microso
 - Avoid `Directory.Read.All` and `Directory.ReadWrite.All` — these are very broad.
 - Document why each permission is needed — this helps admin consent decisions.
 - For beta endpoints, change the documentation URL from 1.0 to beta and check for any differences in permissions or endpoint structure.
+- The following are forbidden endpoints as they are not contained in the schema and have helper SDK classes: `$batch`
 
 ## Steps to follow
 1. Check if the use case is listed in the tables below. If not, proceed.
 2. Visit the documentation sites listed for each section and browse to the relevant method page.
 3. Obtain the endpoint from the `HTTP request` section and the least privileged permissions from the `Permissions` section on the method page.
 4. If not sure if the permissions require admin consent, consult the [Permissions Reference](https://learn.microsoft.com/en-us/graph/permissions-reference?view=graph-rest-1.0) and refer to the `AdminConsentRequired` field.
-5. Construct the table with scenario, endpoint, min delegated, and min application, including admin consent.
+5. Construct the table with scenario, endpoint, min delegated, and min application, including admin consent and Resource-Specific consent (RSC) if needed.
+6. Double check that there is no lower-privilege permission that fulfills the task.
 
 ## User & Profile
 Access users through Microsoft Graph in two ways:
-- Signed-in users can use `/me` to access their own profile. Note that `/me` does not work with application permissions, so return `N/A` in this case. `User.Read` and `User.ReadWrite` permissions suffice for the `/me` endpoint. 
+- Signed-in users can use `/me` to access their own profile, which does not work with application permissions. `User.Read` and `User.ReadWrite` permissions suffice for the `/me` endpoint, except for the password field. 
 - To access other users, use `/users/{id | userPrincipalName}`.
 
 | Scenario | Endpoint | Min Delegated | Min Application |
 |----------|----------|-----------------|----------------|
-| Read signed-in user details | `/me` | `User.Read` | N/A |
 | Get signed-in user's manager | `/me/manager` | `User.Read` | N/A |
 | List users in the organization | `/users` | `User.ReadBasic.All` | `User.Read.All` 🔒 |
 | Update a user's profile | `/users/{id}` | `User.ReadWrite.All` 🔒 | `User.ManageIdentities.All` 🔒 |
@@ -59,9 +60,9 @@ Further documentation found at [Calendars and Events](https://learn.microsoft.co
 |----------|----------|-----------------|----------------|
 | Read the contents of root folder from my OneDrive | `/me/drive/root/children` | `Files.Read` | N/A |
 | Get Tenant's root SharePoint  | `/sites/root` | `Sites.Read.All` | `Sites.Read.All` 🔒 |
-| Access a subset of site collections with Site-specific access (RSC) | `/sites/{site-id}/permissions` | `Sites.Selected` | `Sites.Selected` 🔒 |
+| Access a subset of site collections with Site-specific access | `/sites/{site-id}/permissions` | `Sites.Selected` `Sites.FullControl.All` 🔒 (RSC) | `Sites.Selected` `Sites.FullControl.All` 🔒 (RSC) |
 
-Further documentation found at [Working with Files](https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0),  [Working with Shrepoint Sites](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0), and [RSC for Sharepoint](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins-modernize/understanding-rsc-for-msgraph-and-sharepoint-online)
+Further documentation found at [Working with Files](https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0),  [Working with Shrepoint Sites](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0), and [RSC for Sharepoint](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins-modernize/understanding-rsc-for-msgraph-and-sharepoint-online) 
 
 ## Microsoft Teams
 | Scenario | Endpoint | Min Delegated | Min Application |
@@ -71,7 +72,8 @@ Further documentation found at [Working with Files](https://learn.microsoft.com/
 | Read channel messages | `/teams/{team-id}/channels/{channel-id}/messages` | `ChannelMessage.Read.All` 🔒 | `ChannelMessage.Read.Group` (RSC) |
 | Read my messages of a teams chat | `/me/chats/{chat-id}/messages` | `Chat.Read` | N/A |
 
-Prefer RSC for Teams integrations when possible — team owners can consent without admin involvement. Further documentation found at [Microsoft Graph Teams API](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0)
+Can only use Teams RSC for Teams applications on teams, channels, chats, and meetings with application permissions. Teams RSC permissions always end with `Group` and `Chat`.
+For non Teams app, use tenant-wide access with `All`. Further documentation found at [Microsoft Graph Teams API](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0), and [RSC for teams](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent)
 
 ## Groups
 

@@ -23,7 +23,7 @@ graders:
     name: endpoints
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events"]
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events", "/me/calendarView", "/me/events/\\*/attachments/createUploadSession"]
       timeout: 60
 
   - type: program
@@ -44,5 +44,5 @@ graders:
     name: delta_query
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "(delta_request_builder|DeltaRequestBuilder)"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "DeltaRequestBuilder"]
       timeout: 60
