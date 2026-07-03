@@ -11,18 +11,18 @@ config:
   model: claude-opus-4.6
   skill_directories:
     - ../skills/endpoint-resolver
-    - ../skills/generate-sdk
+    - ../skills/generate-sdk-kiota
     - ../skills/write-app-code
   required_skills:
     - endpoint-resolver
-    - generate-sdk
+    - generate-sdk-kiota
     - write-app-code
   
 graders:
   - type: skill_invocation
     name: skill_invocation
     config:
-      required_skills: [endpoint-resolver, generate-sdk, write-app-code]
+      required_skills: [endpoint-resolver, generate-sdk-kiota, write-app-code]
       mode: in_order
 
   - type: prompt

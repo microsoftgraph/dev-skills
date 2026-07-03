@@ -4,12 +4,13 @@ name: channel-changes
 description: Test that it can build a delegated service in .NET
 
 tags:
+  - new-app
   - Delegated service
   - .NET
   - v1
 
 inputs:
-  prompt: "Create a brand new modular ms graph console app in dotnet that subscribes via webhooks to the channels contained in the team. When a new notification arrives, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
+  prompt: "Create a brand new modular ms graph console app in dotnet that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
 
 graders:
   - type: program

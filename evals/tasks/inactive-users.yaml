@@ -4,6 +4,7 @@ name: inactive-users
 description: Test that it can build an application service in .NET
 
 tags: 
+  - new-app
   - App service
   - .NET
   - v1

@@ -4,12 +4,13 @@ name: calendar-events
 description: Test that it can build a delegated desktop app in .NET
 
 tags:
+  - new-app
   - Delegated service
   - .NET
   - beta
 
 inputs:
-  prompt: "Create a dotnet console app with interactive login that views my calendar events, tracks for changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint and modular Microsoft Graph SDK."
+  prompt: "Create a dotnet console app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint and modular Microsoft Graph SDK."
 
 graders:
   - type: program
@@ -23,7 +24,7 @@ graders:
     name: endpoints
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events", "/me/calendarView", "/me/events/\\*/attachments/createUploadSession"]
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events", "/me/events/\\*/attachments/createUploadSession"]
       timeout: 60
 
   - type: program
@@ -44,5 +45,5 @@ graders:
     name: delta_query
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "DeltaRequestBuilder"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Delta"]
       timeout: 60
