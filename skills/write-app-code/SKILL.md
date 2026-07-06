@@ -7,7 +7,7 @@ description: Write the application code to call the generated SDK and perform th
 Write the application code to call the generated SDK and perform the desired operations. 
 - Fetch the `references/<LANGUAGE>.md` document (currently `CSHARP.md` or `PYTHON.md`) to use language-specific best practices for structuring the code, handling authentication, and making API calls.
 - Use the Kiota models as a source of truth, that is, always read the model files to obtain methods and attributes before referencing them.
-- Do not perform raw HTTP calls to the Microsoft Graph API; use the generated SDK for all interactions with Microsoft Graph.
+- Do not perform raw HTTP calls to the Microsoft Graph API; always use the generated SDK for all interactions with Microsoft Graph.
 - For server-side apps and APIs, use structured logging instead of console prints.
 
 ## Authentication
@@ -56,7 +56,7 @@ Here is a list of common error handling and resilience patterns:
 
 ## Change Tracking with Delta Queries
 Track changes to resources without having to read the full target resource. The call pattern is the following:
-1. Initial get request to `{resource}.Delta`
+1. Initial get request to `{resource}.Delta`, do not use raw link.
 2. Store `@odata.deltaLink` from response, may need to page through results through `@odata.nextLink`
 3. Request to check for changes with obtained deltaLink
 4. Microsoft Graph returns response describing changes to the resource, and either a `@odata.nextLink` or a new `@odata.deltaLink`

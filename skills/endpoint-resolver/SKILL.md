@@ -1,105 +1,106 @@
 ---
 name: endpoint-resolver
-description: Determine the specific Microsoft Graph API endpoints and permissions needed for a given use case.
+description: Determine the exact Microsoft Graph endpoints and least-privileged permissions needed for a given use case and authentication context.
 ---
 
 # Determine API paths and permissions
-Based on the use case and authentication context, determine the specific Microsoft Graph API endpoints that need to be called and the minimum permissions required to call those endpoints. 
-- Use the delegated permission if a user is signed in. Only use the application permission for background/daemon scenarios as they grant tentant-wide access.
-- Permissions marked with 🔒 require admin consent.
-- Avoid `Directory.Read.All` and `Directory.ReadWrite.All` — these are very broad.
-- Document why each permission is needed — this helps admin consent decisions.
-- For beta endpoints, change the documentation URL from 1.0 to beta and check for any differences in permissions or endpoint structure.
-- The following are forbidden endpoints as they are not contained in the schema and have helper SDK classes: `$batch`
+Based on the use case and authentication context, determine the exact Microsoft Graph endpoints and least-privileged permissions required.
 
-## Steps to follow
-1. Check if the use case is listed in the tables below. If not, proceed.
-2. Visit the documentation sites listed for each section and browse to the relevant method page.
-3. Obtain the endpoint from the `HTTP request` section and the least privileged permissions from the `Permissions` section on the method page.
-4. If not sure if the permissions require admin consent, consult the [Permissions Reference](https://learn.microsoft.com/en-us/graph/permissions-reference?view=graph-rest-1.0) and refer to the `AdminConsentRequired` field.
-5. Construct the table with scenario, endpoint, min delegated, and min application, including admin consent and Resource-Specific consent (RSC) if needed.
-6. Double check that there is no lower-privilege permission that fulfills the task.
+- Avoid broad directory-wide permissions unless no narrower option exists.
+- Document why each permission is required.
+- For beta APIs, switch docs from v1.0 to beta and re-check both endpoint shape and permissions.
+- Forbidden endpoint: $batch.
 
-## User & Profile
-Access users through Microsoft Graph in two ways:
-- Signed-in users can use `/me` to access their own profile, which does not work with application permissions. `User.Read` and `User.ReadWrite` permissions suffice for the `/me` endpoint, except for the password field. 
-- To access other users, use `/users/{id | userPrincipalName}`.
+## Decision flow
+1. Identify resource and operation: read, create, update, delete, or action.
+3. Find the exact method page in Microsoft Graph docs.
+4. Copy endpoint from HTTP request section.
+5. Select the least-privileged permission from Permissions section.
+6. Confirm admin consent requirement in permissions reference.
+7. Check for narrower alternatives and remove over-scoped permissions.
 
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|----------|-----------------|----------------|
-| Get signed-in user's manager | `/me/manager` | `User.Read` | N/A |
-| List users in the organization | `/users` | `User.ReadBasic.All` | `User.Read.All` 🔒 |
-| Update a user's profile | `/users/{id}` | `User.ReadWrite.All` 🔒 | `User.ManageIdentities.All` 🔒 |
-| Get a user's profile photo | `/users/{id}/photo/$value` | `ProfilePhoto.Read.All` 🔒 | `ProfilePhoto.Read.All` 🔒 |
+## Hard validation rules
+- Never invent permission names. If a permission string is not present in Microsoft Graph docs or permissions reference, do not use it.
+- Keep delegated and application permission naming exact.
+- Determine admin consent from permissions reference `AdminConsentRequired`; do not infer from naming patterns.
+- If an auth mode is unsupported for an operation, set both Permission and Admin Consent to `N/A`.
+- Prefer the least-privileged permission listed on the method page; avoid broader alternatives unless strictly required.
+- Copy endpoint shape from the HTTP request section exactly, but treat equivalent documented route variants as acceptable.
 
-Further documentation found at [User Resource type](https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0)
+## Common failure patterns
+- Over-scoped permission selection instead of the least-privileged option.
+- Admin consent value inferred from naming instead of `AdminConsentRequired`.
+- Choosing a non-canonical endpoint variant without verifying method documentation.
+- Treating path placeholder names as semantic differences when path structure is equivalent.
 
-## Mail
-Mail API requests are performed on behalf of a user, that is, `/users/{id}` or `/me`.
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|----------|-----------------|----------------|
-| Read signed-in user's mail | `/me/messages` | `Mail.ReadBasic` | N/A |
-| Send mail as signed-in user | `/me/sendMail` | `Mail.Send` | N/A |
-| Write a new draft message for signed-in user | `/me/messages` | `Mail.ReadWrite` | N/A |
-| List mail folders of signed-in user | `/me/mailFolders` | `Mail.ReadBasic` | N/A |
-| Read any user's mail | `/users/{id}/messages` | N/A | `Mail.ReadBasic.All` 🔒 | 
+## Output safety checks
+- Never substitute a "closest" permission when an auth mode is unsupported; output `N/A`.
+- When multiple permissions look similar, match the exact permission family and token from docs (no prefix/suffix substitutions).
+- Re-check least privilege at operation level; do not reuse broader CRUD permissions for specialized actions.
+- Validate admin consent per selected permission every time, including delegated flows.
 
-Further documentation found at [Outlook mail rest API](https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0)
+## Required output contract
+Return a single table with these columns, use N/A for unsupported auth modes:
 
-## Calendar
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|----------|-----------------|----------------|
-| View my calendar events | `/me/calendar` | `Calendars.ReadBasic` | N/A |
-| Read my free/busy info | `/me/calendar/getSchedule` | `Calendars.ReadBasic` | N/A |
-| Create an event on someone else's calendar | `/users/{id}/events` | `Calendars.ReadWrite` | `Calendars.ReadWrite`🔒 |
+| Scenario | Endpoint | Method | Permission | Admin Consent | Notes |
+|----------|----------|--------|---------------|-----------------|---------------|
 
-Further documentation found at [Calendars and Events](https://learn.microsoft.com/en-us/graph/api/resources/calendar-overview?view=graph-rest-1.0)
+## High-value examples to accelerate lookup
+These are starting points only. Always verify on the method page.
 
-## Files (OneDrive / SharePoint)
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|----------|-----------------|----------------|
-| Read the contents of root folder from my OneDrive | `/me/drive/root/children` | `Files.Read` | N/A |
-| Get Tenant's root SharePoint  | `/sites/root` | `Sites.Read.All` | `Sites.Read.All` 🔒 |
-| Access a subset of site collections with Site-specific access | `/sites/{site-id}/permissions` | `Sites.Selected` `Sites.FullControl.All` 🔒 (RSC) | `Sites.Selected` `Sites.FullControl.All` 🔒 (RSC) |
+### Users and profile
 
-Further documentation found at [Working with Files](https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0),  [Working with Shrepoint Sites](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0), and [RSC for Sharepoint](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins-modernize/understanding-rsc-for-msgraph-and-sharepoint-online) 
+| Scenario | Auth context | Endpoint | Method | Permission | Admin Consent | Notes |
+|----------|--------------|--------|---------------|-----------------|---------------|------------|
+| Read signed-in user profile | Delegated | `/me` | GET | `User.Read` | no | N/A |
+| Get signed-in user's manager | Delegated | `/me/manager` | GET | `User.Read.All` | no | N/A |
+| Get signed-in user's profile photo | Delegated | `/me/photo/$value` | GET | `User.Read` | no | `User.Read` sufficient for `/me` endpoint |
+| List users | Application | `/users` | GET | `User.Read.All` | yes | N/A |
+| Update user basic profile | Application | `/users/{id}` | PATCH | `User.ManageIdentities.All` | yes | N/A |
 
-## Microsoft Teams
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|----------|-----------------|----------------|
-| List my joined teams | `/me/joinedTeams` | `Team.ReadBasic.All` | N/A |
-| Read team info | `/teams/{team-id}` | `Team.ReadBasic.All` | `TeamSettings.Read.Group` (RSC) |
-| Read channel messages | `/teams/{team-id}/channels/{channel-id}/messages` | `ChannelMessage.Read.All` 🔒 | `ChannelMessage.Read.Group` (RSC) |
-| Read my messages of a teams chat | `/me/chats/{chat-id}/messages` | `Chat.Read` | N/A |
+Notes:
+- `/me` endpoints are only supported for delegated auth. For application auth, use `/users/{id}` endpoints.
 
-Can only use Teams RSC for Teams applications on teams, channels, chats, and meetings with application permissions. Teams RSC permissions always end with `Group` and `Chat`.
-For non Teams app, use tenant-wide access with `All`. Further documentation found at [Microsoft Graph Teams API](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0), and [RSC for teams](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent)
+Docs: [Users](https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0)
 
-## Groups
+### Mail
+| Scenario | Auth context | Endpoint | Method | Permission | Admin Consent | Notes |
+|----------|--------------|--------|---------------|-----------------|---------------|------------|
+| Read signed-in user messages | Delegated | `/me/messages` | GET | `Mail.ReadBasic` | no | N/A |
+| Send mail as signed-in user | Delegated | `/me/sendMail` | POST | `Mail.Send` | no | N/A |
+| Read any user messages | Application | `/users/{id}/messages` | GET | `Mail.ReadBasic.All` | yes | N/A |
 
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|--------------|-----------------|----------------|
-| Read group info | `/groups/{id}` | `Group-NestingSupport.ReadWrite.All` 🔒 | `Group-NestingSupport.ReadWrite.All` 🔒 |
-| List group members | `/groups/{id}/members` | `GroupMember.Read.All` 🔒 | `GroupMember.Read.All` 🔒 |
+Docs: [Mail overview](https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0)
 
-Further documentation found at [Manage Groups](https://learn.microsoft.com/en-us/graph/api/resources/groups-overview?view=graph-rest-1.0&tabs=http)
+### Calendar
+| Scenario | Auth context | Endpoint | Method | Permission | Admin Consent | Notes |
+|----------|--------------|--------|---------------|-----------------|---------------|------------|
+| List signed-in user events | Delegated | `/me/events` | GET | `Calendars.ReadBasic` | no | N/A |
+| Create event in user calendar | Application | `/users/{id}/events` | POST | `Calendars.ReadWrite` | yes | N/A |
 
-## To-do tasks
+Docs: [Calendar overview](https://learn.microsoft.com/en-us/graph/api/resources/calendar-overview?view=graph-rest-1.0)
 
-| Scenario | Endpoint | Min Delegated | Min Application |
-|----------|--------------|-----------------|----------------|
-| Read my todo tasks | `/me/todo/lists/{todoTaskListId}/tasks` | `Tasks.Read` | N/A |
+### Files and sites
+| Scenario | Auth context | Endpoint | Method | Permission | Admin Consent | Notes |
+|----------|--------------|--------|---------------|-----------------|---------------|------------|
+| List OneDrive root children | Delegated | `/me/drive/root/children` | GET | `Files.Read` | no | N/A |
+| Read tenant root site | Application | `/sites/root` | GET | `Sites.Read.All` | yes | N/A |
 
-Further documentation found at [To Do API](https://learn.microsoft.com/en-us/graph/api/resources/todo-overview?view=graph-rest-1.0)
+Docs: [OneDrive](https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0), [SharePoint sites](https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0)
 
-## More documentation
+### Teams
+| Scenario | Auth context | Endpoint | Method | Permission | Admin Consent | Notes |
+|----------|--------------|--------|---------------|-----------------|---------------|------------|
+| List joined teams | Delegated | `/me/joinedTeams` | GET | `Team.ReadBasic.All` | no | N/A |
+| Read channel messages | Delegated | `/teams/{team-id}/channels/{channel-id}/messages` | GET | `ChannelMessage.Read.All` | yes | `ChannelMessage.Read.Group` is RSC for application context |
+
+Notes:
+- If not in Teams app context, evaluate tenant-wide permissions ending with All.
+
+Docs: [Teams overview](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0), [Teams RSC](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent)
+
+## Additional references
+- [Permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference?view=graph-rest-1.0)
 - [Change notifications](https://learn.microsoft.com/en-us/graph/api/resources/change-notifications-api-overview?view=graph-rest-1.0)
-- [Customer booking](https://learn.microsoft.com/en-us/graph/api/resources/booking-api-overview?view=graph-rest-1.0)
-- [Education](https://learn.microsoft.com/en-us/graph/api/resources/education-overview?view=graph-rest-1.0)
-- [Employee Engagement](https://learn.microsoft.com/en-us/graph/api/resources/engagement-api-overview?view=graph-rest-1.0)
-- [Identity and Network Access](https://learn.microsoft.com/en-us/graph/api/resources/identity-network-access-overview?view=graph-rest-1.0&preserve-view=true)
-- [OneNote](https://learn.microsoft.com/en-us/graph/api/resources/onenote-api-overview?view=graph-rest-1.0)
-- [Partner Billing Reports](https://learn.microsoft.com/en-us/graph/api/resources/partners-billing-api-overview?view=graph-rest-1.0)
-- [Security](https://learn.microsoft.com/en-us/graph/api/resources/security-api-overview?view=graph-rest-1.0)
 - [Planner](https://learn.microsoft.com/en-us/graph/api/resources/planner-overview?view=graph-rest-1.0)
-- [Workbooks and Charts](https://learn.microsoft.com/en-us/graph/api/resources/excel?view=graph-rest-1.0)
+- [Security](https://learn.microsoft.com/en-us/graph/api/resources/security-api-overview?view=graph-rest-1.0)

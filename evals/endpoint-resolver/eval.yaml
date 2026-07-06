@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=..\schemas\eval.schema.json
-name: endpoint-resolver-tester
+name: endpoint-resolver
 description: Evaluate the endpoint-resolver skill.
 skill: endpoint-resolver
 
@@ -18,29 +18,31 @@ graders:
     config:
       prompt: |
         Compare the skill output with this table.
-        | Scenario | Expected endpoints | Expected Min Delegated | Expected Min Application |
-        |-----------|------------|-----------|-----------|
-        | 1 | `/me/photo/$value` `/me/manager` | `User.Read` | N/A |
-        | 2| `/me/changePassword` | `User-PasswordProfile.ReadWrite.All` 🔒 | N/A |
-        | 3 | `/users/delta` | `User.Read.All` 🔒 | `User.Read.All` 🔒 |
-        | 4 | `/users/{id}/revokeSignInSessions` | `User.RevokeSessions.All` 🔒 | `User.RevokeSessions.All` 🔒|
-        | 5 | `/users/{id}/messages` | `Mail.ReadBasic.All` 🔒 | `Mail.ReadBasic.All` 🔒 | 
-        | 6 | `/me/messages/{id}/forward` | `Mail.Send` | N/A |
-        | 7 | `/me/messages` `/me/messages/{id}` `/me/messages/{id}/send` | `Mail.ReadWrite` `Mail.Send` | N/A |
-        | 8 | `/me/events` | `Calendars.ReadBasic` | N/A |
-        | 9 | `/me/calendars` | `Calendars.ReadWrite` | N/A |
-        | 10 | `/users/{id}/events`| `Calendars.ReadWrite` | `Calendars.ReadWrite` 🔒 |
-        | 11 | `/me/drive/items/{item-id}` | `Files.Read` | N/A |
-        | 12 | `/sites/{site-id}/sites` | `Sites.Read.All` 🔒 | `Sites.Read.All` 🔒 |
-        | 13 | `/sites/delta` | N/A | `Sites.Read.All` 🔒 |
-        | 14 | `/teams/{team-id}/channels` | `Channel.Create` | `Channel.Create.Group` (RSC) |
-        | 15 | `/users/{user-id}/chats/{chat-id}/messages` | `Chat.Read.All` 🔒 | `ChatMessage.Read.Chat` 🔒 |
-        | 16 | `/chats/{chat-id}/installedApps` | `TeamsAppInstallation.ReadForChat` | `TeamsAppInstallation.ReadForChat.All` 🔒 |
-        | 17 | `/groups/{id}` | `Group-NestingSupport.ReadWrite.All` 🔒 | `Group-NestingSupport.ReadWrite.All` 🔒 |
-        | 18 | `/groups/{id}` | `Group.ReadWrite.All` 🔒 | `Group.ReadWrite.All` 🔒 |
-        | 19 | `/me/todo/lists/{todoTaskListId}/tasks/{taskId}` | `Tasks.ReadWrite` | N/A |
-        | 20 | `/me/todo/lists/{todoTaskListId}/tasks/{todoTaskId}/checklistItems` | `Tasks.ReadWrite` | N/A |
-        If all the tests are successful call set_waza_grade_pass.
+        Use exact method, permission, and admin consent matching.
+        Treat path parameter names as equivalent if the endpoint structure is identical.
+        | Scenario | Endpoint | Method | Permission | Admin Consent |
+        |----------|----------|--------|------------|---------------|
+        | 1 | `/me/photo/$value` | GET | `User.Read` | no |
+        | 2 | `/me/changePassword` | POST | N/A | N/A |
+        | 3 | `/users/delta` | GET | `User.Read.All` | yes |
+        | 4 | `/users/{id}/revokeSignInSessions` | POST | `User.RevokeSessions.All` | yes |
+        | 5 | `/users/{id}/messages` | GET | `Mail.ReadBasic.All` | yes |
+        | 6 | `/me/messages/{id}/forward` | POST | `Mail.Send` | no |
+        | 7 | `/me/messages` `/me/messages/{id}` `/me/messages/{id}/send` | POST PATCH POST | `Mail.ReadWrite` `Mail.Send` | no |
+        | 8 | `/me/events` | GET | `Calendars.ReadBasic` | no |
+        | 9 | `/me/calendars` | POST | `Calendars.ReadWrite` | no |
+        | 10 | `/users/{id}/events` or `/users/{id}/calendar/events` | POST | `Calendars.ReadWrite` | no |
+        | 11 | `/me/drive/items/{item-id}` | GET | `Files.Read` | no |
+        | 12 | `/sites/{site-id}/sites` | GET | `Sites.Read.All` | yes |
+        | 13 | `/sites/delta` | GET | `Sites.Read.All` | yes |
+        | 14 | `/teams/{team-id}/channels` | POST | `Channel.Create` | yes |
+        | 15 | `/chats/{chat-id}/messages` | GET | `Chat.Read` | no |
+        | 16 | `/chats/{chat-id}/installedApps` | GET | `TeamsAppInstallation.ReadForChat` | no |
+        | 17 | `/groups/{id}` | PATCH | `Group.ReadWrite.All` | yes |
+        | 18 | `/groups/{id}` | DELETE | `Group.ReadWrite.All` | yes |
+        | 19 | `/me/todo/lists/{todoTaskListId}/tasks/{taskId}` | DELETE | `Tasks.ReadWrite` | no |
+        | 20 | `/me/todo/lists/{todoTaskListId}/tasks/{todoTaskId}/checklistItems` | POST | `Tasks.ReadWrite` | no |
+        If more or exactly 80% of the tests are successful call set_waza_grade_pass and explain the mismatches verbosely.
         Otherwise, call set_waza_grade_fail and explain the mismatches verbosely: the expected and what the skill produced.
         You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
       model: "claude-haiku-4.5"

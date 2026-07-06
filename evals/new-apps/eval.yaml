@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=schemas\eval.schema.json
-name: orchestrator-tester
+# yaml-language-server: $schema=..\schemas\eval.schema.json
+name: generate-new-apps
 description: Evaluate the end-to-end orchestrator agent by running through the entire workflow of building an application with Modular Graph SDKs.
 skill: orchestrator
 
@@ -10,10 +10,12 @@ config:
   executor: copilot-sdk
   model: claude-opus-4.6
   skill_directories:
-    - ../skills/endpoint-resolver
-    - ../skills/generate-sdk-kiota
-    - ../skills/write-app-code
+    - ../../skills/orchestrator
+    - ../../skills/endpoint-resolver
+    - ../../skills/generate-sdk-kiota
+    - ../../skills/write-app-code
   required_skills:
+    - orchestrator
     - endpoint-resolver
     - generate-sdk-kiota
     - write-app-code
@@ -22,7 +24,7 @@ graders:
   - type: skill_invocation
     name: skill_invocation
     config:
-      required_skills: [endpoint-resolver, generate-sdk-kiota, write-app-code]
+      required_skills: [orchestrator, endpoint-resolver, generate-sdk-kiota, write-app-code]
       mode: in_order
 
   - type: prompt

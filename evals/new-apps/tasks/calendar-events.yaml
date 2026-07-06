@@ -1,13 +1,10 @@
-# yaml-language-server: $schema=..\schemas\task.schema.json
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
 id: task-2
 name: calendar-events
 description: Test that it can build a delegated desktop app in .NET
 
 tags:
   - new-app
-  - Delegated service
-  - .NET
-  - beta
 
 inputs:
   prompt: "Create a dotnet console app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint and modular Microsoft Graph SDK."
@@ -47,3 +44,4 @@ graders:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Delta"]
       timeout: 60
+

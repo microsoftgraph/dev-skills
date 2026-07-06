@@ -1,5 +1,5 @@
 ---
-name: generate-sdk
+name: generate-sdk-kiota
 description: use Kiota to generate a minimal, purpose-built SDK for Microsoft Graph given the API endpoints.
 ---
 

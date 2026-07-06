@@ -1,7 +1,7 @@
 {
   "eval_id": "run-1781889758",
   "skill": "orchestrator",
-  "eval_name": "orchestrator-tester",
+  "eval_name": "generate-new-apps",
   "timestamp": "2026-06-19T10:00:14.021765-07:00",
   "config": {
     "runs_per_test": 1,
