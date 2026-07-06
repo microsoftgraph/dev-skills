@@ -8,7 +8,7 @@ tags:
   - modify-app
 
 inputs:
-  prompt: "Modify {{fixture:GraphTutorial}} app to use modular graph SDK with Kiota, and remove Microsoft.Graph package usage. Use the orchestrator skill and go through all of the stages."
+  prompt: "Modify {{fixture:GraphTutorial}} app to use modular graph SDK with Kiota, and remove Microsoft.Graph package usage. Use the orchestrator skill."
   files:
     - path: appsettings.json
     - path: GraphHelper.cs

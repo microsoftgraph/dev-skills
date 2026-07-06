@@ -12,7 +12,7 @@ There are 7 use cases that this agent achieves:
 - Migrate a Kiota app to AI-generated SDK code
 - Update a Kiota app with new endpoints
 - Update AI-generated SDK with new endpoints
-Only ask the user if cannot infer from initial prompt. Even though the skill flow is the same, the actions are different. Execute the following steps sequentially: Determine project context -> Identify API endpoints -> Generate SDK -> Write App code -> Provide instructions.
+Only ask the user if cannot infer from initial prompt. No matter the use case, always execute the following steps sequentially calling the necessary skills: Determine project context -> Identify API endpoints -> Generate SDK -> Write App code -> Provide instructions.
 
 # 1. Determine project context
 Determine the following application requirements. Only ask the user if cannot infer from prompt or from file context:

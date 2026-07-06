@@ -5,6 +5,7 @@ description: Test that it can identify the correct endpoints
 
 inputs:
   prompt: |
+<<<<<<< HEAD
     For each of the following scenarios, use the skill `endpoint-resolver` to determine the relevant endpoints and their permissions. You should call the skill 20 times, once for each scenario.
     1. Get my profile picture, delegated
     2. Change my password when I am signed-in, delegated
@@ -26,3 +27,26 @@ inputs:
     18. Delete a group, app
     19. Delete my todo item, delegated
     20. Create a checklist item list in my profile, delegated
+=======
+    For each of the following scenarios, use the skill `endpoint-resolver` to determine the relevant endpoints and their permissions.
+    1. Get my own profile picture and my manager
+    2. Change my password
+    3. Get created, updated, or deleted users with delta queries
+    4. A specific user has lost their device, need to reset refresh tokens
+    5. Read the email of a specific person in the organization
+    6. Forward a mail message that I got
+    7. Write a draft message, update it, and send it for me 
+    8. Read my calendar
+    9. Create a new calendar for me
+    10. Create a new event for a specific user
+    11. Access a DriveItem in my OneDrive
+    12. Enumerate subsites under a SharePoint site
+    13. Get newly created, updated, or deleted SharePoint sites with delta queries
+    14. Create a new teams channel in a team
+    15. Read the messages on a teams chat of a specific user
+    16. List all app installations within a teams chat
+    17. Update the properties of a group object
+    18. Delete a group
+    19. Delete my todo item
+    20. Create a checklist item list in my profile
+>>>>>>> origin/main
