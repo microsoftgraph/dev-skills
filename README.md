@@ -31,7 +31,7 @@ Evals include the following:
 
 For instance, to run the evals on brand-new applications, use the following command:
 ```bash
-waza run evals\new-apps\eval.yaml -v -o evals\new-apps\results.json --model claude-opus-4.7 
+waza run evals/new-apps/eval.yaml -v -o evals/new-apps/results.json --model claude-opus-4.7 
 ```
 
 To view results on the web dashboard use `waza serve`:

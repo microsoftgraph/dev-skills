@@ -16,9 +16,9 @@ Write the application code to call the generated SDK and perform the desired ope
 
 ## Error handling and resilience
 - Exception handling on Graph calls must be comprehensive:
-	- Catch `ODataError` first for Graph API errors.
-	- Catch operational exceptions next (network, filesystem, upload/chunking, timeout, cancellation, and runtime failures from helper functions).
-	- Add a final catch-all exception handler to avoid framework default error pages/tracebacks.
+  - Catch `ODataError` first for Graph API errors.
+  - Catch operational exceptions next (network, filesystem, upload/chunking, timeout, cancellation, and runtime failures from helper functions).
+  - Add a final catch-all exception handler to avoid framework default error pages/tracebacks.
 - Always catch specific exception types and log handled exceptions at an appropriate level.
 - Never expose raw exception messages or stack traces to callers or end users.
 

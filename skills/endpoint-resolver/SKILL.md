@@ -13,11 +13,11 @@ Based on the use case and authentication context, determine the exact Microsoft 
 
 ## Decision flow
 1. Identify resource and operation: read, create, update, delete, or action.
-3. Find the exact method page in Microsoft Graph docs.
-4. Copy endpoint from HTTP request section.
-5. Select the least-privileged permission from Permissions section.
-6. Confirm admin consent requirement in permissions reference.
-7. Check for narrower alternatives and remove over-scoped permissions.
+2. Find the exact method page in Microsoft Graph docs.
+3. Copy endpoint from HTTP request section.
+4. Select the least-privileged permission from Permissions section.
+5. Confirm admin consent requirement in permissions reference.
+6. Check for narrower alternatives and remove over-scoped permissions.
 
 ## Hard validation rules
 - Never invent permission names. If a permission string is not present in Microsoft Graph docs or permissions reference, do not use it.

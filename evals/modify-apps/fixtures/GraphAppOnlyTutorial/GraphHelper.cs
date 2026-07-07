@@ -14,21 +14,14 @@ public class GraphHelper
     // Settings object
     private static Settings? settings;
 
-    // App-ony auth token credential
+    // App-only auth token credential
     private static ClientSecretCredential? clientSecretCredential;
 
     // Client configured with app-only authentication
     private static GraphServiceClient? appClient;
 
-    public static void InitializeGraphForAppOnlyAuth(Settings settings)
-    {
-        GraphHelper.settings = settings;
-
-        // Ensure settings isn't null
-        _ = settings ??
-            throw new NullReferenceException("Settings cannot be null");
-
-        GraphHelper.settings = settings;
+    public static void InitializeGraphForAppOnlyAuth(Settings settings){
+        GraphHelper.settings = settings ?? throw new ArgumentNullException(nameof(settings));
 
         clientSecretCredential ??= new ClientSecretCredential(
                 GraphHelper.settings.TenantId, GraphHelper.settings.ClientId, GraphHelper.settings.ClientSecret);
