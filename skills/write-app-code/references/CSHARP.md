@@ -3,8 +3,8 @@
 ## Packages
 | Package | Purpose |
 |---------|---------|
-| `Microsoft.Identity.Client` (MSAL.NET) | Interactive, confidential client, device code flows |
 | `Azure.Identity` | Managed identity, DefaultAzureCredential, cloud-native flows |
+| `Microsoft.Identity.Client` (MSAL.NET) | Interactive, confidential client, device code flows |
 | `Microsoft.Kiota.Abstractions`, `Microsoft.Kiota.Http.HttpClientLibrary`, `Microsoft.Kiota.Serialization.Json`, `Microsoft.Kiota.Authentication.Azure` | Kiota runtime |
 | `Microsoft.Graph.Core` | Helpers for batching, page iteration, large file upload |
 
@@ -22,6 +22,7 @@ Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` 
 |Username Password| `UsernamePasswordCredential`|
 
 ## Error handling
+- Use `ILogger<T>` for logging errors instead of `Console.WriteLine`.
 - Catch `ODataError` for Graph API failures.
 - Catch `ArgumentException` for invalid credential inputs during startup.
 - Catch `CredentialUnavailableException` and `AuthenticationFailedException` from `Azure.Identity`.
@@ -34,19 +35,27 @@ Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` 
  ```
 
 ## Pagination
-Use `PageIterator<T>` from `Microsoft.Graph.Core.Tasks` to iterate through paged results.
+Use `PageIterator<T>` from `Microsoft.Graph.Core.Tasks`
 - `PageIterator.CreatePageIterator()` and can use methods like `IterateAsync()` and `ResumeAsync()`.
 - Alternatively, use `.WithUrl({object}.OdataNextLink).GetAsync()` to manually request subsequent pages.
 
 ## Batching
 Use the classes from `Microsoft.Graph.Core.Requests`
-- For independent requests, use `BatchRequestContentCollection` and `AddBatchRequestStepAsync(request)`
-- For dependent requests, use `BatchRequestContentCollection` and `AddBatchRequestStep(request, dependency array)`
+
+| Class | Constructor | Notes |
+|-------|-------------|-------|
+| `BatchRequestContentCollection` |  `(IRequestAdapter)` | Not  `GraphServiceClient`. Register  `IRequestAdapter` as a separate singleton in DI  — it is `internal` on `BaseRequestBuilder`. |
+| `BatchRequestBuilder` | `(IRequestAdapter)` |  Executes the batch via `.PostAsync(collection,  cancellationToken)` |
+
+| Method | Signature | Notes |
+|--------|-----------|-------|
+| `AddBatchRequestStepAsync` |  `(RequestInformation) → Task<string>` | Returns  a request ID. No `CancellationToken` overload.  |
+| `GetResponsesStatusCodesAsync` | `() →  Task<Dictionary<string, HttpStatusCode>>` |  Call this before `GetResponseByIdAsync` to  identify which item failed. |
+| `GetResponseByIdAsync<T>` | `(string  requestId) → Task<T>` | `T` must be `IParsable,  new()`. Throws `ServiceException` on non-2xx  without status context. |
 
 ## Large File Upload
-Use the classes from `Microsoft.Graph.Core.Tasks` and `Microsoft.Graph.Core.Upload`
-- `UploadSession`
-- `LargeFileUploadTask<T>`
+- `UploadSession` from `Microsoft.Graph.Core.Upload` to create and manage the upload session
+- `LargeFileUploadTask<T>` from `Microsoft.Graph.Core.Tasks` to handle chunking, retries, and authentication automatically.
 
 ## Webhooks
 - `client.Subscriptions.PostAsync(subscription)` must return a validation token.

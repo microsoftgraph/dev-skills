@@ -23,6 +23,7 @@ Default to `azure.identity` credential classes mentioned below:
 |Username Password| `UsernamePasswordCredential`|
 
 ## Error handling
+- Use the standard `logging` module for logging errors instead of `print()`.
 - `except ODataError` for Graph API failures.
 - `except (RuntimeError, OSError, IOError, TimeoutError)` for helper/runtime, filesystem, and timeout failures.
 - `except requests.RequestException` when using `requests` for upload/session-related HTTP calls.
@@ -36,14 +37,24 @@ Default to `azure.identity` credential classes mentioned below:
 ```
 
 ## Pagination
-- No built-in page iterator
-- Use `.with_url({object}.odata_next_link).get()` to manually request subsequent pages.
+Use `PageIterator` from `msgraph-core.tasks`
+- Can use `iterate` and `next` async methods
+- Alternatively, use `.with_url({object}.odata_next_link).get()` to manually request subsequent pages.
 
 ## Batching
-- A single request is `BatchRequestItem`.
-- For independent requests, use `BatchRequestContentCollection` and `add_request()`
-- For dependent requests, reference existing request IDs in the `depends_on` parameter of `add_request()`
-- `BatchResponseContent` and `BatchResponseItem` to parse responses.
+Use classes from `msgraph-core.requests`
+
+| Class | Notes |
+|-------|-------|
+| `BatchRequestContentCollection` | Initializes collection of requests |
+| `BatchRequestBuilder` | Operations to call the batch method |
+| `BatchResponseContentCollection` | Collection of responses |
+
+| Method | Signature | Notes |
+|--------|-----------|-------|
+| `add_request` | (request_id, request)| For dependent requests, reference existing request IDs in the `depends_on` parameter of `add_request()`|
+| `responses_status_codes` | () -> dict[str,int] | Call this to identify failed items |
+| `get_responses` | () -> list[Tuple[str, BatchResponseContent]] | Get response in collection |
 
 ## Large File Upload
 - `CreateUploadSessionPostRequestBody`

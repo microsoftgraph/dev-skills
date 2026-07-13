@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-4
+name: graph-tutorial
+description: Test that it can modify an existing app in .NET with the full Graph package to a modular SDK
+context_dir: evals/modify-apps/fixtures/GraphTutorial
+
+tags: 
+  - modify-app
+
+inputs:
+  prompt: "Modify {{fixture:GraphTutorial}} app to use modular graph SDK with Kiota, and remove Microsoft.Graph package usage. Use the orchestrator skill."
+  files:
+    - path: appsettings.json
+    - path: GraphHelper.cs
+    - path: GraphTutorial.csproj
+    - path: Program.cs
+    - path: Settings.cs
+
+graders:
+  - type: program
+    name: v1/beta
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      timeout: 60
+
+  - type: program
+    name: endpoints
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me", "/me/mailFolders/\\*/messages"]
+      timeout: 60
+
+  - type: program
+    name: authentication
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "DeviceCodeCredential"]
+      timeout: 60
+
+  - type: program
+    name: query_parameters
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "QueryParameters\\.Select", "QueryParameters\\.Top", "QueryParameters\\.Orderby"]
+      timeout: 60

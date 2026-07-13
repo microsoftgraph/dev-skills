@@ -1,8 +1,8 @@
 # Dev Skills for Microsoft Graph
-[Agency](https://aka.ms/agency) plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using [Kiota](https://aka.ms/kiota). The skills contained in the plugin will identify the use case, determine the necessary API endpoints, generate a custom SDK, and write the application code to call the SDK.
+[Agency](https://aka.ms/agency) and Copilot CLI plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using [Kiota](https://aka.ms/kiota) or a generated API client. The skills contained in the plugin will identify the use case, determine the necessary API endpoints, generate a custom SDK, and write the application code to call the SDK.
 
 ## Run plugin
-Once inside Agency, install the plugin:
+Once inside a session, install the plugin:
 ```bash
 /plugin install <dev-skills path> 
 ```
@@ -14,19 +14,24 @@ Should have `dev-skills` listed.
 ```bash
 /skills list
 ```
-Should include `endpoint-resolver`, `generate-sdk`, and `write-app-code`.
+Should include `endpoint-resolver`, `generate-sdk-ai`, `generate-sdk-kiota`, `orchestrator`, and `write-app-code`.
 
 ## Sample Prompt
 ```
-Generate a new .NET background service named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days with modular Microsoft Graph SDKs.
+Generate a new .NET background service named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days with modular Microsoft Graph SDKs using Kiota.
 ```
 
 ## Evals with Waza
-Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. Evals include unit tests for `endpoint-resolver` skill, as well as integration tests for the entire agent workflow.
+Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. 
 
-To run the evals on the entire agent workflow, use `waza run`:
+Evals include the following:
+- Unit evals for the `endpoint-resolver` skill
+- Full workflow evals for brand-new applications
+- Full workflow evals for existing apps that are modified
+
+For instance, to run the evals on brand-new applications, use the following command:
 ```bash
-waza run evals/eval.yaml -v -o evals/claude-opus-4.7.json --model claude-opus-4.7
+waza run evals/new-apps/eval.yaml -v -o evals/new-apps/results.json --model claude-opus-4.7 
 ```
 
 To view results on the web dashboard use `waza serve`:

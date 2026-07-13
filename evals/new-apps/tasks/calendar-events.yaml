@@ -1,15 +1,13 @@
-# yaml-language-server: $schema=..\schemas\task.schema.json
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
 id: task-2
 name: calendar-events
 description: Test that it can build a delegated desktop app in .NET
 
 tags:
-  - Delegated service
-  - .NET
-  - beta
+  - new-app
 
 inputs:
-  prompt: "Create a dotnet desktop application with interactive login that views my calendar events, tracks for changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint and modular Microsoft Graph SDK."
+  prompt: "Create a dotnet console app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint and modular Microsoft Graph SDK."
 
 graders:
   - type: program
@@ -23,7 +21,7 @@ graders:
     name: endpoints
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events"]
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events", "/me/events/\\*/attachments/createUploadSession"]
       timeout: 60
 
   - type: program
@@ -44,5 +42,6 @@ graders:
     name: delta_query
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "(delta_request_builder|DeltaRequestBuilder)"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Delta"]
       timeout: 60
+

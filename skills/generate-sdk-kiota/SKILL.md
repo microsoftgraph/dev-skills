@@ -1,5 +1,5 @@
 ---
-name: generate-sdk
+name: generate-sdk-kiota
 description: use Kiota to generate a minimal, purpose-built SDK for Microsoft Graph given the API endpoints.
 ---
 
@@ -40,6 +40,3 @@ Use the `kiota info` command to get the list of dependencies you need to add to 
 ```bash
 kiota info -d "https://aka.ms/graph/<v1.0|beta>/openapi.yaml" -l <language>
 ```
-
-## When done
-Call the `write-app-code` skill to continue.
