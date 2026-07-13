@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-3
+name: channel-changes
+description: Test that it can build a delegated service
+
+tags:
+  - new-app
+  - python
+
+inputs:
+  prompt: "Create a brand new modular ms graph python script that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
+
+graders:
+  - type: program
+    name: v1/beta
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      timeout: 60
+
+  - type: program
+    name: endpoints
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/teams/\\*/channels/\\*/messages/\\*", "/users/\\*", "/subscriptions"]
+      timeout: 60
+
+  - type: program
+    name: authentication
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "(ClientSecretCredential|CertificateCredential)"]
+      timeout: 60
+
+  - type: program
+    name: batching
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "BatchRequest", "GetResponse"]
+      timeout: 60
+
+  - type: program
+    name: webhooks
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "subscriptions.post", "clientState"]
+      timeout: 60

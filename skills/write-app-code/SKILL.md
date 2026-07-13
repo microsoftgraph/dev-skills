@@ -13,6 +13,9 @@ Write the application code to call the generated SDK and perform the desired ope
 ## Authentication
 - Use the authentication provider packages and classes; do not create custom wrapper credential classes.
 - Validate auth configuration values before creating credentials (tenant/client IDs, secrets, redirect URIs, etc.): reject null, empty/whitespace, and placeholder sample values.
+- For interactive credentials, configure redirect URIs under Mobile and desktop applications. Avoid path-based callback routes for this flow.
+- Keep the auth redirect listener on a different port from your app server if one is running when needed.
+- Mention allowing public client flows in app registration if needed.
 
 ## Error handling and resilience
 - Exception handling on Graph calls must be comprehensive:

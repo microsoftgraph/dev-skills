@@ -22,6 +22,12 @@ Default to `azure.identity` credential classes mentioned below:
 |Interactive Provider| `InteractiveBrowserCredential`|
 |Username Password| `UsernamePasswordCredential`|
 
+### Local interactive auth (public client)
+- For `InteractiveBrowserCredential`, configure redirect URIs under **Mobile and desktop applications**, not **Web**.
+- Use a loopback redirect URI like `http://localhost:8400` (avoid path-based callback routes for this flow).
+- Keep the auth redirect listener on a different port from your app server if one is running.
+- Enable **Allow public client flows** in app registration Authentication settings.
+
 ## Error handling
 - Use the standard `logging` module for logging errors instead of `print()`.
 - `except ODataError` for Graph API failures.
@@ -57,10 +63,8 @@ Use classes from `msgraph-core.requests`
 | `get_responses` | () -> list[Tuple[str, BatchResponseContent]] | Get response in collection |
 
 ## Large File Upload
-- `CreateUploadSessionPostRequestBody`
-- `create_upload_session.post()`
-- `LargeFileUploadSession`
-- `LargeFileUploadTask`
+- `LargeFileUploadSession` from `msgraph-core.models` to create and manage the upload session.
+- `LargeFileUploadTask` from `msgraph-core.tasks` to handle chunking, retries, and authentication automatically.
 
 ## Webhooks
 - `client.subscriptions.post(request_body)` must return a validation token.

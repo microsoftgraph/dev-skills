@@ -1,7 +1,7 @@
 {
   "eval_id": "run-1782321880",
   "skill": "orchestrator",
-  "eval_name": "generate-new-apps",
+  "eval_name": "generate-new-apps-dotnet",
   "timestamp": "2026-06-24T09:55:31.675148-07:00",
   "config": {
     "runs_per_test": 1,
