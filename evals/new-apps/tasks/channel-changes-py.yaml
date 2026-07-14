@@ -18,12 +18,18 @@ graders:
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
       timeout: 60
 
-  - type: program
+  - type: prompt
     name: endpoints
     config:
-      command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/teams/\\*/channels/\\*/messages/\\*", "/users/\\*", "/subscriptions"]
-      timeout: 60
+      prompt: |
+        Review that the agent's output contains the following endpoints in the `kiota-lock.json` file:
+        1. Teams channels "/teams/*/channels/*/messages/*" or similar
+        2. All users "/users/*" or similar
+        3. Webhook subscriptions "/subscriptions" or similar
+        If all items are present, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain what is missing.
+      model: "claude-haiku-4.5"
+      continue_session: true
 
   - type: program
     name: authentication
