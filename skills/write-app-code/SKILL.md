@@ -15,7 +15,7 @@ Write the application code to call the generated SDK and perform the desired ope
 - Validate auth configuration values before creating credentials (tenant/client IDs, secrets, redirect URIs, etc.): reject null, empty/whitespace, and placeholder sample values.
 - For interactive credentials, configure redirect URIs under Mobile and desktop applications. Avoid path-based callback routes for this flow.
 - Keep the auth redirect listener on a different port from your app server if one is running when needed.
-- For SPA frameworks, use `loginRedirect` by default
+- For SPA frameworks, use `loginRedirect` by default.
 - Mention allowing public client flows in app registration if needed.
 
 ## Error handling and resilience

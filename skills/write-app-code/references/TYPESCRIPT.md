@@ -1,4 +1,4 @@
-# Typescript
+# TypeScript
 
 ## Packages
 | Package | Purpose |
@@ -13,7 +13,7 @@ Use `AzureIdentityAuthenticationProvider`
 |----|-----|
 |Authorization Code| `AuthorizationCodeCredential` |
 |Client Certificate| `ClientCertificateCredential`|
-|Client Scret| `ClientSecretCredential`|
+|Client Secret| `ClientSecretCredential`|
 |On-behalf-of| `OnBehalfOfCredential`|
 |Device Code| `DeviceCodeCredential`|
 |Interactive provider|`InteractiveBrowserCredential`|
@@ -29,14 +29,13 @@ Use `AzureIdentityAuthenticationProvider`
 
 ## Query Parameters
 - Methods: `get()`, `post()`, `patch()`, `delete()`
-```typescript
-client.api(url).{param_name}(value).{method}
-```
+- Example:
+    await client.users.get({ queryParameters: { top: 10 } });
 
 ## Pagination
 Use `PageIterator` from `msgraph-sdk-core.tasks`
 - Construct `PageIterator` and can use async methods like `iterate()` and `resume()`.
-- Alternatively, use `fetch(data[odata.nextLink])` to manually request subsequent pages.
+- Alternatively, use `fetch(data["@odata.nextLink"])` to manually request subsequent pages.
 
 ## Batching
 Use the classes from `msgraph-sdk-core.content`
@@ -51,6 +50,6 @@ Use both classes from `msgraph-sdk-core.tasks`
 - `LargeFileUploadTask` to handle chunking and retries automatically
 
 ## Webhooks
-- `client.api('/subscriptions').post(subscription)` must return a validation token
-- `client.api('/subscriptions/{id}').update(subscription)` to renew before expiration
-- `client.api('/subscriptions/{id}').delete();` to delete
+- `client.subscriptions.post(subscription)` must return a validation token
+- `client.subscriptions.bySubscriptionId(id).patch(subscription)` to renew before expiration
+- `client.subscriptions.bySubscriptionId(id).delete()` to delete
