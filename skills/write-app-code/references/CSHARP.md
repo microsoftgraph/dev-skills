@@ -6,7 +6,7 @@
 | `Azure.Identity` | Managed identity, DefaultAzureCredential, cloud-native flows |
 | `Microsoft.Identity.Client` (MSAL.NET) | Interactive, confidential client, device code flows |
 | `Microsoft.Kiota.Abstractions`, `Microsoft.Kiota.Http.HttpClientLibrary`, `Microsoft.Kiota.Serialization.Json`, `Microsoft.Kiota.Authentication.Azure` | Kiota runtime |
-| `Microsoft.Graph.Core` | Helpers for batching, page iteration, large file upload |
+| [Microsoft.Graph.Core](https://github.com/microsoftgraph/msgraph-sdk-dotnet-core/tree/main/src/Microsoft.Graph.Core) | Helpers for batching, page iteration, large file upload |
 
 ## Authentication
 Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` from `Microsoft.Graph.Core.Authentication`.
