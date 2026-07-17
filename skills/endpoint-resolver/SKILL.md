@@ -19,7 +19,7 @@ Based on the use case and authentication context, determine the exact Microsoft 
 2. Find the exact method page in Microsoft Graph docs. Use [Examples](references/EXAMPLES.md) only as lookup starters.
 3. Copy endpoint from HTTP request section.
 4. Select the least-privileged permission from Permissions section.
-5. Confirm admin consent requirement in [Permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference?view=graph-rest-1.0).
+5. Confirm admin consent requirement in [Permissions reference](https://aka.ms/msgraph/dev-skills/permissions-reference).
 6. Check for narrower alternatives and keep the minimum set of permissions.
 
 ## Validation and safety checks

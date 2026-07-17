@@ -18,7 +18,7 @@ Determine the following requirements. Ask user only when details cannot be infer
 - Authentication flow
 - v1.0 or beta version
 
-
+Summarize requirements and wait for confirmation. After approval, scaffold the project for the language/framework.
 
 ## Best Practices
 ### Authentication flow
@@ -50,7 +50,7 @@ Call `write-app-code` skill after generating the SDK.
 
 # 5. Provide instructions
 Provide setup and run instructions with all four sections below.
-1. Register the application and other resources in Azure
-2. Select and consent to permissions
+1. Register the application and other resources in [Entra ID portal](https://aka.ms/msgraph/dev-skills/entra-id)
+2. Select and consent to permissionsskank
 3. Obtain authentication configuration
 4. Run the application locally

@@ -38,11 +38,11 @@ If migrating from the complete Microsoft Graph SDK package (ex. `Microsoft.Graph
 ## New Project
 Generate with one `--include-path` per endpoint. For later changes, prefer `kiota update` over full regeneration.
 ```bash
-kiota generate --language <csharp|python|typescript|java|go|php> --openapi https://aka.ms/graph/<v1.0|beta>/openapi.yaml --include-path <path> --include-path <path> --output ./GraphClient --class-name GraphServiceClient --namespace-name MyApp.GraphClient
+kiota generate --language <csharp|python|typescript|java|go|php> --openapi "https://aka.ms/msgraph/dev-skills/openapi-<v1/beta>" --include-path <path> --include-path <path> --output ./GraphClient --class-name GraphServiceClient --namespace-name MyApp.GraphClient
 ```
 Get required dependencies with:
 ```bash
-kiota info -d "https://aka.ms/graph/<v1.0|beta>/openapi.yaml" -l <language>
+kiota info -d "https://aka.ms/msgraph/dev-skills/openapi-<v1/beta>" -l <language>
 ```
 
 ## Check Generated Models
