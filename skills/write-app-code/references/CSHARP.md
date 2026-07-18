@@ -1,5 +1,9 @@
 # C#
 
+## Guidance
+- Use `async`/`await` throughout; all graph SDK calls are async.
+- Register the Graph client as a singleton (it caches tokens internally).
+
 ## Packages
 | Package | Purpose |
 |---------|---------|
@@ -29,35 +33,69 @@ Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` 
 - Add a final catch-all exception handler so startup/runtime failures do not surface as raw framework error pages.
 
 ## Query parameters
-- Methods: `GetAsync()`, `PostAsync()`, `PatchAsync()`, `DeleteAsync()`
  ```csharp
- .{method}(config => { config.QueryParameters.{parameterName} = {value}; })
+var messages = await graphClient.Me.Messages.GetAsync(config =>
+{
+    config.QueryParameters.Filter = "isRead eq false";
+    config.QueryParameters.Select = ["subject", "from", "receivedDateTime"];
+    config.QueryParameters.Top = 25;
+    config.QueryParameters.Orderby = ["receivedDateTime desc"];
+});
  ```
 
 ## Pagination
-Use `PageIterator<T>` from `Microsoft.Graph.Core.Tasks`
-- `PageIterator.CreatePageIterator()` and can use methods like `IterateAsync()` and `ResumeAsync()`.
-- Alternatively, use `.WithUrl({object}.OdataNextLink).GetAsync()` to manually request subsequent pages.
+```csharp
+using Microsoft.Graph.Core.Tasks;
+
+var messages = await graphClient.Me.Messages.GetAsync();
+
+var allMessages = new List<Message>();
+var pageIterator = PageIterator<Message, MessageCollectionResponse>
+    .CreatePageIterator(graphClient, messages, (msg) =>
+    {
+        allMessages.Add(msg);
+        return true; // return false to stop early
+    });
+
+await pageIterator.IterateAsync();
+```
 
 ## Batching
-Use the classes from `Microsoft.Graph.Core.Requests`
+```csharp
+using Microsoft.Graph.Core.Requests;
 
-| Class | Constructor | Notes |
-|-------|-------------|-------|
-| `BatchRequestContentCollection` |  `(IRequestAdapter)` | Not  `GraphServiceClient`. Register  `IRequestAdapter` as a separate singleton in DI  — it is `internal` on `BaseRequestBuilder`. |
-| `BatchRequestBuilder` | `(IRequestAdapter)` |  Executes the batch via `.PostAsync(collection,  cancellationToken)` |
+var batchRequestContent = new BatchRequestContentCollection(graphClient);
 
-| Method | Signature | Notes |
-|--------|-----------|-------|
-| `AddBatchRequestStepAsync` |  `(RequestInformation) → Task<string>` | Returns  a request ID. No `CancellationToken` overload.  |
-| `GetResponsesStatusCodesAsync` | `() →  Task<Dictionary<string, HttpStatusCode>>` |  Call this before `GetResponseByIdAsync` to  identify which item failed. |
-| `GetResponseByIdAsync<T>` | `(string  requestId) → Task<T>` | `T` must be `IParsable,  new()`. Throws `ServiceException` on non-2xx  without status context. |
+var meRequest = await batchRequestContent.AddBatchRequestStepAsync(
+    graphClient.Me.ToGetRequestInformation());
+var messagesRequest = await batchRequestContent.AddBatchRequestStepAsync(
+    graphClient.Me.Messages.ToGetRequestInformation());
+
+var batchResponse = await graphClient.Batch.PostAsync(batchRequestContent);
+
+var me = await batchResponse.GetResponseByIdAsync<User>(meRequest);
+var msgs = await batchResponse.GetResponseByIdAsync<MessageCollectionResponse>(messagesRequest);
+```
 
 ## Large File Upload
-- `UploadSession` from `Microsoft.Graph.Core.Upload` to create and manage the upload session
-- `LargeFileUploadTask<T>` from `Microsoft.Graph.Core.Tasks` to handle chunking, retries, and authentication automatically.
+```csharp
+using Microsoft.Graph.Core.Tasks;
+
+var uploadSession = await path.PostAsync();
+var uploadTask = new LargeFileUploadTask<T>(uploadSession, stream, 320*1024, graphClient.RequestAdapter);
+var result = await uploadTask.UploadAsync();
+if (result.UploadSucceeded) { Console.WriteLine($"Uploaded: {result.ItemResponse?.Id}"); }
+```
 
 ## Webhooks
-- `client.Subscriptions.PostAsync(subscription)` must return a validation token.
-- `client.Subscriptions.PatchAsync(request)` to renew before expiration
-- `client.Subscriptions.DeleteAsync()` to delete
+```csharp
+var requestBody = new Subscription(ChangeType, NotificationUrl, LifecycleNotificationUrl, Resource, ExpirationDateTime, ClientState);
+var result = await graphClient.Subscriptions.PostAsync(requestBody);
+```
+```csharp
+var requestBody = new Subscription(ExpirationDateTime);
+var result = await graphClient.Subscriptions["{subscription-id}"].PatchAsync(requestBody);
+```
+```csharp
+await graphClient.Subscriptions["{subscription-id}"].DeleteAsync();
+```

@@ -14,10 +14,7 @@ Verify SDK exports with a minimal compiling sample (auth + one Graph call).
 - Load `references/<LANGUAGE>.md` for language guidance: [CSharp](references/CSHARP.md), [Python](references/PYTHON.md), [Typescript](references/TYPESCRIPT.md).
 
 ## Authentication
-- Use authentication provider packages/classes; avoid custom credential wrappers unless required.
-- For interactive credentials, avoid path-based callback routes.
-- If an app server is running, use a different port for the auth redirect listener.
-- For SPA frameworks, default to `loginRedirect`.
+- Use authentication provider from Azure Identity; avoid custom credential wrappers unless required.
 - Mention enabling public client flows in app registration when needed.
 - Docs: [Authentication](https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers)
 
