@@ -2,7 +2,6 @@
 
 ## Pagination
 - The `PageIterator` class handles enumerating the current page and requesting subsequent pages automatically. 
-- Alternatively, can use the `@odata.nextLink` property to manually request subsequent pages.
 - Use `$top` for server-side paging.
 - Docs: [Paging](https://learn.microsoft.com/en-us/graph/sdks/paging)
 

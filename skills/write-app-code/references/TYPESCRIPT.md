@@ -44,7 +44,7 @@ const response = await client.me.events.get({
 
 ## Pagination
 ```typescript
-import { PageIterator } from "@microsoft/msgraph-sdk-core.tasks";
+import { PageIterator } from "@microsoft/msgraph-sdk-core/tasks";
 const firstPage = await graphClient.me.messages.get();
 const pageIterator = new PageIterator(graphClient,firstPage,
   (message: Message) => {
@@ -57,7 +57,7 @@ await pageIterator.iterate();
 
 ## Batching
 ```typescript
-import { BatchRequestContentCollection } from "@microsoft/msgraph-sdk-core.content";
+import { BatchRequestContentCollection } from "@microsoft/msgraph-sdk-core/content";
 const batchContent = new BatchRequestContentCollection(graphClient);
 const meRequest = graphClient.me.toGetRequestInformation();
 const messagesRequest = graphClient.me.messages.toGetRequestInformation();
@@ -70,7 +70,7 @@ const messages = await batchResponse.getResponseById(messagesRequestId);
 
 ## Large File Upload
 ```typescript
-import { LargeFileUploadTask } from "@microsoft/msgraph-sdk-core.tasks";
+import { LargeFileUploadTask } from "@microsoft/msgraph-sdk-core/tasks";
 const uploadSession = await path.post();
 const uploadTask = new LargeFileUploadTask(requestAdapter, uploadSession,fileStream,{rangeSize: 320 * 1024});
 const result = await uploadTask.upload();

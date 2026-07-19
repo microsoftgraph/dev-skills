@@ -37,6 +37,7 @@ Default to `azure.identity.aio` async credential classes mentioned below and clo
 
 ## Query parameters
 ```python
+from kiota_abstractions.base_request_configuration import RequestConfiguration
 query_params = MeRequestBuilder.MeRequestBuilderGetQueryParameters(select=["displayName", "mail", "jobTitle"])
 config = RequestConfiguration(query_parameters=query_params)
 user = await graph_client.me.get(request_configuration=config)
@@ -44,7 +45,7 @@ user = await graph_client.me.get(request_configuration=config)
 
 ## Pagination
 ```python
-from msgraph_core.tasks import PageIterator
+from msgraph_core.tasks.page_iterator import PageIterator
 
 page_iterator = PageIterator(response, request_adapter, constructor)
 await page_iterator.iterate(callback)
@@ -52,7 +53,7 @@ await page_iterator.iterate(callback)
 
 ## Batching
 ```python
-from msgraph_core.requests import BatchRequestContentCollection
+from msgraph_core.requests.batch_request_content_collection import BatchRequestContentCollection
 
 batch = BatchRequestContentCollection()
 batch.add_request("me",graph_client.me.to_get_request_information())
@@ -66,7 +67,7 @@ messages = responses["messages"]
 
 ## Large File Upload
 ```python
-from msgraph_core.tasks import LargeFileUploadTask
+from msgraph_core.tasks.large_file_upload import LargeFileUploadTask
 
 upload_task = LargeFileUploadTask(upload_session, request_adapter, stream, max_chunk_size=320*1024)
 result = await upload_task.upload()

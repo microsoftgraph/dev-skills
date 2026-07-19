@@ -13,7 +13,17 @@
 | [Microsoft.Graph.Core](https://github.com/microsoftgraph/msgraph-sdk-dotnet-core/tree/main/src/Microsoft.Graph.Core) | Helpers for batching, page iteration, large file upload |
 
 ## Authentication
-Use `AzureIdentityAccessTokenProvider` or `AzureIdentityAuthenticationProvider` from `Microsoft.Graph.Core.Authentication`.
+```csharp
+using Azure.Identity;
+using Microsoft.Kiota.Abstractions.Authentication;
+using Microsoft.Kiota.Authentication.Azure;
+using Microsoft.Kiota.Http.HttpClientLibrary;
+
+var credential = new InteractiveBrowserCredential(new InteractiveBrowserCredentialOptions(TenantId, ClientId, RedirectUri));
+
+var authProvider = new AzureIdentityAuthenticationProvider(credential, scopes: scopes);
+var requestAdapter = new HttpClientRequestAdapter(authProvider);
+```
 |Flow|Class|
 |----|-----|
 |Authorization Code| `AuthorizationCodeCredential`|
@@ -45,7 +55,7 @@ var messages = await graphClient.Me.Messages.GetAsync(config =>
 
 ## Pagination
 ```csharp
-using Microsoft.Graph.Core.Tasks;
+using Microsoft.Graph;
 
 var messages = await graphClient.Me.Messages.GetAsync();
 
@@ -62,7 +72,7 @@ await pageIterator.IterateAsync();
 
 ## Batching
 ```csharp
-using Microsoft.Graph.Core.Requests;
+using Microsoft.Graph;
 
 var batchRequestContent = new BatchRequestContentCollection(graphClient);
 
@@ -79,12 +89,20 @@ var msgs = await batchResponse.GetResponseByIdAsync<MessageCollectionResponse>(m
 
 ## Large File Upload
 ```csharp
-using Microsoft.Graph.Core.Tasks;
+using Microsoft.Graph;
 
 var uploadSession = await path.PostAsync();
-var uploadTask = new LargeFileUploadTask<T>(uploadSession, stream, 320*1024, graphClient.RequestAdapter);
+var uploadTask = new LargeFileUploadTask<T>(uploadSession, stream, 320 * 1024, requestAdapter);
 var result = await uploadTask.UploadAsync();
 if (result.UploadSucceeded) { Console.WriteLine($"Uploaded: {result.ItemResponse?.Id}"); }
+```
+
+```csharp
+using Microsoft.Graph;
+
+public partial class UploadSession : IUploadSession
+{
+}
 ```
 
 ## Webhooks
