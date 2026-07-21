@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-3
+name: channel-changes
+description: Test that it can build a delegated service
+
+tags:
+  - new-app
+  - python
+
+inputs:
+  prompt: "Create a brand new modular ms graph python script that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
+
+graders:
+  - type: program
+    name: v1/beta
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      timeout: 60
+
+  - type: prompt
+    name: endpoints
+    config:
+      prompt: |
+        Review that the agent's output contains the following endpoints in the `kiota-lock.json` file:
+        1. Teams channels "/teams/*/channels/*/messages/*" or similar
+        2. All users "/users/*" or similar
+        3. Webhook subscriptions "/subscriptions" or similar
+        If all items are present, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain what is missing.
+      model: "claude-haiku-4.5"
+      continue_session: true
+
+  - type: program
+    name: authentication
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "(ClientSecretCredential|CertificateCredential)"]
+      timeout: 60
+
+  - type: program
+    name: batching
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "BatchRequest", "GetResponse"]
+      timeout: 60
+
+  - type: program
+    name: webhooks
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "subscriptions.post", "clientState"]
+      timeout: 60

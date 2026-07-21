@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-1
+name: inactive-users
+description: Test that it can build an application service
+
+tags: 
+  - new-app
+  - python
+
+inputs:
+  prompt: "Generate a new python background service named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days with modular Microsoft graph sdks"
+
+graders:
+  - type: program
+    name: v1/beta
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      timeout: 60
+
+  - type: program
+    name: endpoints
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/users"]
+      timeout: 60
+
+  - type: program
+    name: authentication
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "ClientSecretCredential" ]
+      timeout: 60
+
+  - type: program
+    name: query_parameters
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "\\.get\\(request_configuration="]
+      timeout: 60
+
+  - type: program
+    name: pagination
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.py", "(PageIterator|odata_next_link)"]
+      timeout: 60
+      

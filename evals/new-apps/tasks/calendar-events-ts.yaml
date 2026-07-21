@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-2
+name: calendar-events
+description: Test that it can build a delegated desktop app
+
+tags:
+  - new-app
+  - typescript
+
+inputs:
+  prompt: "Create a react typescript app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint and modular Microsoft Graph SDK."
+
+graders:
+  - type: program
+    name: v1/beta
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/beta/openapi.yaml"]
+      timeout: 60
+
+  - type: program
+    name: endpoints
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events", "/me/events/\\*/attachments/createUploadSession"]
+      timeout: 60
+
+  - type: program
+    name: authentication
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.ts", "(InteractiveBrowserCredential|msal-browser)"]
+      timeout: 60
+
+  - type: program
+    name: large_files
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.ts", "UploadSession", "LargeFileUploadTask"]
+      timeout: 60
+
+  - type: program
+    name: delta_query
+    config:
+      command: "python3"
+      args: ["evals/scripts/regexp-grader.py", "**/*.ts", "(Delta|delta)"]
+      timeout: 60
+
