@@ -29,6 +29,12 @@ Default to `azure.identity.aio` async credential classes mentioned below and clo
 |Interactive Provider| `InteractiveBrowserCredential`|
 |Username Password| `UsernamePasswordCredential`|
 
+### Local interactive auth (public client)
+- For `InteractiveBrowserCredential`, configure redirect URIs under **Mobile and desktop applications**, not **Web**.
+- Use a loopback redirect URI like `http://localhost:8400` (avoid path-based callback routes for this flow).
+- Keep the auth redirect listener on a different port from your app server if one is running.
+- Enable **Allow public client flows** in app registration Authentication settings.
+
 ## Error handling
 - Use the standard `logging` module for logging errors instead of `print()`.
 - `except ODataError` for Graph API failures.
