@@ -4,6 +4,7 @@
 - For SPA frameworks, default to `loginRedirect`.
 - Use `async`/`await` consistently; all graph calls return Promises.
 - Singleton the graphClient in application-level code.
+- Build a minimal runnable flow first, then refine. Avoid repeated SDK-shape probes once core calls compile.
 
 ## Packages
 | Package | Purpose |
@@ -30,6 +31,13 @@ Use `AzureIdentityAuthenticationProvider`
 - Validate configuration and startup inputs early; throw/catch Error (or custom validation errors) for invalid settings.
 - Catch authentication/token acquisition errors from the auth library and provide actionable logs.
 - Add centralized error handling to prevent raw stack traces or framework error pages from reaching users.
+```typescript
+import type { ODataError } from './GraphClient/models/oDataErrors/index.js';
+
+function getGraphErrorMessage(error: ODataError): string {
+  return error.message ?? error.errorEscaped?.message ?? 'Unknown Graph error';
+}
+```
 
 ## Query Parameters
 ```typescript

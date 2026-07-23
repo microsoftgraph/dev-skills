@@ -3,6 +3,7 @@
 ## Guidance
 - Use `async`/`await` throughout; all graph SDK calls are async.
 - Register the Graph client as a singleton (it caches tokens internally).
+- Inject `IRequestAdapter` directly into the Worker
 
 ## Packages
 | Package | Purpose |
@@ -37,7 +38,7 @@ var requestAdapter = new HttpClientRequestAdapter(authProvider);
 
 ## Error handling
 - Use `ILogger<T>` for logging errors instead of `Console.WriteLine`.
-- Catch `ODataError` for Graph API failures.
+- Catch `ODataError` from the client `Models.ODataErrors` namespace for Graph API failures.
 - Catch `ArgumentException` for invalid credential inputs during startup.
 - Catch `CredentialUnavailableException` and `AuthenticationFailedException` from `Azure.Identity`.
 - Add a final catch-all exception handler so startup/runtime failures do not surface as raw framework error pages.
@@ -71,20 +72,26 @@ await pageIterator.IterateAsync();
 ```
 
 ## Batching
+Inject a `Batch` property on `Microsoft.Graph` namespace.
+```csharp
+public partial class GraphServiceClient
+{
+private BatchRequestBuilder? _batch;
+/// <summary>
+/// Microsoft Graph batching helper backed by the shared Kiota RequestAdapter.
+/// </summary>
+public BatchRequestBuilder Batch =>
+_batch ??= new BatchRequestBuilder(RequestAdapter);
+}
+```
 ```csharp
 using Microsoft.Graph;
 
-var batchRequestContent = new BatchRequestContentCollection(graphClient);
-
+var batchRequestContent = new BatchRequestContentCollection(requestAdapter);
 var meRequest = await batchRequestContent.AddBatchRequestStepAsync(
     graphClient.Me.ToGetRequestInformation());
-var messagesRequest = await batchRequestContent.AddBatchRequestStepAsync(
-    graphClient.Me.Messages.ToGetRequestInformation());
-
 var batchResponse = await graphClient.Batch.PostAsync(batchRequestContent);
-
 var me = await batchResponse.GetResponseByIdAsync<User>(meRequest);
-var msgs = await batchResponse.GetResponseByIdAsync<MessageCollectionResponse>(messagesRequest);
 ```
 
 ## Large File Upload

@@ -4,6 +4,7 @@
 - Always run in async context for Graph SDK calls, use `asyncio.run()`
 - Use `asyncio.gather()` for concurrent but independent Graph calls (mind throttling limits).
 - For local interactive auth, avoid path-based callback routes and keep redirect listener on different port from app server.
+- Use `from kiota_http.httpx_request_adapter import HttpxRequestAdapter` for request adapters
 - For FastAPI, use lifespan events to init GraphServiceClient once and close the credential on shutdown.
 
 ## Packages
@@ -47,19 +48,34 @@ user = await graph_client.me.get(request_configuration=config)
 ```python
 from msgraph_core.tasks.page_iterator import PageIterator
 
-page_iterator = PageIterator(response, request_adapter, constructor)
+page_iterator = PageIterator(response, request_adapter)
 await page_iterator.iterate(callback)
 ```
 
 ## Batching
+Wrap the graph client with a batch property.
+```python
+from msgraph_core.requests.batch_request_builder import BatchRequestBuilder
+
+class GraphClientWithBatch:
+    def __init__(self, client: GraphServiceClient) -> None:
+        self.client = client
+        self._batch_builder: BatchRequestBuilder | None = None
+
+    @property
+    def batch(self) -> BatchRequestBuilder:
+        """Batch helper backed by the shared Kiota request adapter."""
+        if self._batch_builder is None:
+            self._batch_builder = BatchRequestBuilder(self.client.request_adapter)
+        return self._batch_builder
+```
 ```python
 from msgraph_core.requests.batch_request_content_collection import BatchRequestContentCollection
 
 batch = BatchRequestContentCollection()
 batch.add_request("me",graph_client.me.to_get_request_information())
 batch.add_request("messages",graph_client.me.messages.to_get_request_information())
-batch_response = await batch_builder.post(batch)
-status_codes = batch_response.responses_status_codes()
+batch_response = await graph_client.batch.post(batch)
 responses = dict(batch_response.get_responses())
 me = responses["me"]
 messages = responses["messages"]

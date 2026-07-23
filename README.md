@@ -1,5 +1,9 @@
-# Dev Skills for Microsoft Graph
-[Agency](https://aka.ms/agency) and Copilot CLI plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using [Kiota](https://aka.ms/kiota) or a generated API client. The skills contained in the plugin will identify the use case, determine the necessary API endpoints, generate a custom SDK, and write the application code to call the SDK.
+# Developer Skills for Microsoft Graph
+[Copilot CLI](https://github.com/features/copilot/cli/) plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using [Kiota](https://aka.ms/kiota) or an AI-generated API client. The skills contained in the plugin will do the following: 
+1. Identify the use case (`orchestrator`)
+2. Determine the necessary API endpoints (`endpoint-resolver`) 
+3. Generate a custom SDK (`generate-sdk-kiota`/`generate-sdk-ai`)
+4. Write the application code to call the SDK (`write-app-code`)
 
 ## Run plugin
 Once inside a session, install the plugin:
@@ -16,22 +20,42 @@ Should have `dev-skills` listed.
 ```
 Should include `endpoint-resolver`, `generate-sdk-ai`, `generate-sdk-kiota`, `orchestrator`, and `write-app-code`.
 
-## Sample Prompt
+## Sample Prompts
+### Generate new app with Kiota
 ```
 Generate a new .NET background service named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days with modular Microsoft Graph SDKs using Kiota.
 ```
+### Generate new app with AI-generated Client
+```
+Create a new Python Flask application named DailyTasks that reads my inbox and my calendar events of the day and generates a summary of these using an ai generated modular client. 
+```
+### Modify an existing application to Kiota
+```
+Migrate the application contained in this folder to use modular SDK with Kiota.
+```
+### Modify an existing application to AI-generated client
+```
+Change this app to the SDK for an ai-generated client in this app.
+```
+
+## Features and Languages Supported
+|Language|Frameworks Tested|Kiota SDK|AI-generated SDK|
+|--------|-----------------|----------|---------------|
+|CSharp|.NET console, ASP.NET Core|✅|✅|
+|Python|Console, Flask SPA, Django|✅|✅|
+|Typescript|Console, React, Angular|✅|❌|
 
 ## Evals with Waza
 Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. 
 
 Evals include the following:
 - Unit evals for the `endpoint-resolver` skill
-- Full workflow evals for brand-new applications
+- Full workflow evals for brand-new applications in dotnet
 - Full workflow evals for existing apps that are modified
 
 For instance, to run the evals on brand-new applications, use the following command:
 ```bash
-waza run evals/new-apps/eval.yaml -v -o evals/new-apps/results.json --model claude-opus-4.7 
+waza run evals/new-apps/eval.yaml -v -o evals/new-apps/results.json
 ```
 
 To view results on the web dashboard use `waza serve`:

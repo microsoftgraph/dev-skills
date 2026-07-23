@@ -2,7 +2,7 @@
 name: generate-sdk-kiota
 description: |
   USE FOR: Generate or update a minimal, deterministic Microsoft Graph SDK with Kiota from resolved endpoints. Install, check version, generate or update SDK, check generated models.
-  DO NOT USE FOR: Generating SDK nondeterministically with model knowledge.
+  DO NOT USE FOR: AI-generated SDK clients.
   INVOKES: None.
 ---
 

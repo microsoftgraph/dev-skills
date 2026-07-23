@@ -43,7 +43,7 @@ Call `endpoint-resolver` to determine endpoints and permissions.
 
 # 3. Generate SDK
 - Call `generate-sdk-kiota` by default.
-- Call `generate-sdk-ai` only if Kiota must not be included.
+- Call `generate-sdk-ai` if an ai-generated SDK is explicitly stated.
 
 # 4. Write application code
 Call `write-app-code` skill after generating the SDK.
@@ -51,6 +51,6 @@ Call `write-app-code` skill after generating the SDK.
 # 5. Provide instructions
 Provide setup and run instructions with all four sections below.
 1. Register the application and other resources in [Entra ID portal](https://aka.ms/msgraph/dev-skills/entra-id)
-2. Select and consent to permissionsskank
+2. Select and consent to permissions
 3. Obtain authentication configuration
 4. Run the application locally

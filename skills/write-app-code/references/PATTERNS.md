@@ -1,13 +1,13 @@
 # Special Patterns
 
 ## Pagination
-- The `PageIterator` class handles enumerating the current page and requesting subsequent pages automatically. 
+- Use the `PageIterator` class; do not use OdataNextLink + WithUrl. 
 - Use `$top` for server-side paging.
 - Docs: [Paging](https://learn.microsoft.com/en-us/graph/sdks/paging)
 
 ## Batching requests
-- Use the request builder, build the batch, execute requests, deserialize response based on known return type, with SDK classes.
-- Use `ToGetRequestInformation()` or `ToPostRequestInformation()` on object
+- Do not call the $batch endpoint directly; use the SDK classes.
+- Use the request builder, build the batch, execute requests, deserialize response based on known return type
 - Docs: [Batching](https://learn.microsoft.com/en-us/graph/sdks/batch-requests)
 
 ## Large file upload
