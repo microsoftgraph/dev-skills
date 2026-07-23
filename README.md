@@ -5,6 +5,13 @@
 3. Generate a custom SDK (`generate-sdk-kiota`/`generate-sdk-ai`)
 4. Write the application code to call the SDK (`write-app-code`)
 
+## Languages Supported
+|Language|Frameworks Tested|Kiota SDK|AI-generated SDK|
+|--------|-----------------|----------|---------------|
+|CSharp|.NET console, ASP.NET Core|✅|✅|
+|Python|Console, Flask SPA, Django|✅|✅|
+|Typescript|Console, React, Angular|✅|❌|
+
 ## Run plugin
 Once inside a session, install the plugin:
 ```bash
@@ -37,13 +44,6 @@ Migrate the application contained in this folder to use modular SDK with Kiota.
 ```
 Change this app to the SDK for an ai-generated client in this app.
 ```
-
-## Features and Languages Supported
-|Language|Frameworks Tested|Kiota SDK|AI-generated SDK|
-|--------|-----------------|----------|---------------|
-|CSharp|.NET console, ASP.NET Core|✅|✅|
-|Python|Console, Flask SPA, Django|✅|✅|
-|Typescript|Console, React, Angular|✅|❌|
 
 ## Evals with Waza
 Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. 

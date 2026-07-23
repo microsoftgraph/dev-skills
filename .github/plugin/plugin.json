@@ -1,0 +1,15 @@
+{
+  "name": "msgraph-client-generator",
+  "description": "Copilot CLI plugin that builds Microsoft Graph applications using minimal and purpose-built SDKs using Kiota or an AI-generated API client, following Graph recommended patterns and guidance.",
+  "version": "1.0.0",
+  "keywords": [],
+  "author": {
+    "name": "Sergio Lopez",
+    "email": "t-sergiolo@microsoft.com"
+  },
+  "repository": "https://github.com/github/awesome-copilot",
+  "license": "MIT",
+  "agents": [],
+  "commands": [],
+  "skills": ["./skills/endpoint-resolver/", "./skills/generate-sdk-ai/", "./skills/generate-sdk-kiota/", "./skills/orchestrator/", "./skills/write-app-code/"]
+}

@@ -18,7 +18,7 @@ Determine the following requirements. Ask user only when details cannot be infer
 - Authentication flow
 - v1.0 or beta version
 
-
+Summarize requirements and wait for confirmation. After approval, scaffold the project for the language/framework.
 
 ## Best Practices
 ### Authentication flow
