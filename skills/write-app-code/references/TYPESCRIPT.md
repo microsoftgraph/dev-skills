@@ -1,4 +1,4 @@
-# Typescript
+# TypeScript
 
 ## Guidance
 - For SPA frameworks, default to `loginRedirect`.
@@ -19,7 +19,7 @@ Use `AzureIdentityAuthenticationProvider`
 |----|-----|
 |Authorization Code| `AuthorizationCodeCredential` |
 |Client Certificate| `ClientCertificateCredential`|
-|Client Scret| `ClientSecretCredential`|
+|Client Secret| `ClientSecretCredential`|
 |On-behalf-of| `OnBehalfOfCredential`|
 |Device Code| `DeviceCodeCredential`|
 |Interactive provider|`InteractiveBrowserCredential`|
