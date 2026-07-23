@@ -41,7 +41,7 @@ function getGraphErrorMessage(error: ODataError): string {
 
 ## Query Parameters
 ```typescript
-const response = await client.me.events.get({
+const response = await graphClient.me.events.get({
     queryParameters: {
         select: ['id', 'subject', 'start', 'end', 'location', 'bodyPreview', 'isOnlineMeeting'],
         orderby: ['start/dateTime'],

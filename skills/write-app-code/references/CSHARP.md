@@ -20,8 +20,12 @@ using Microsoft.Kiota.Abstractions.Authentication;
 using Microsoft.Kiota.Authentication.Azure;
 using Microsoft.Kiota.Http.HttpClientLibrary;
 
-var credential = new InteractiveBrowserCredential(new InteractiveBrowserCredentialOptions(TenantId, ClientId, RedirectUri));
-
+var credential = new InteractiveBrowserCredential(new InteractiveBrowserCredentialOptions
+{
+    TenantId = TenantId,
+    ClientId = ClientId,
+    RedirectUri = RedirectUri,
+});
 var authProvider = new AzureIdentityAuthenticationProvider(credential, scopes: scopes);
 var requestAdapter = new HttpClientRequestAdapter(authProvider);
 ```
@@ -48,9 +52,9 @@ var requestAdapter = new HttpClientRequestAdapter(authProvider);
 var messages = await graphClient.Me.Messages.GetAsync(config =>
 {
     config.QueryParameters.Filter = "isRead eq false";
-    config.QueryParameters.Select = ["subject", "from", "receivedDateTime"];
+    config.QueryParameters.Select = new[] { "subject", "from", "receivedDateTime" };
     config.QueryParameters.Top = 25;
-    config.QueryParameters.Orderby = ["receivedDateTime desc"];
+    config.QueryParameters.Orderby = new[] { "receivedDateTime desc" };
 });
  ```
 
@@ -74,14 +78,18 @@ await pageIterator.IterateAsync();
 ## Batching
 Inject a `Batch` property on `Microsoft.Graph` namespace.
 ```csharp
+using Microsoft.Graph.Core.Requests;
+
+namespace Microsoft.Graph;
+
 public partial class GraphServiceClient
 {
-private BatchRequestBuilder? _batch;
-/// <summary>
-/// Microsoft Graph batching helper backed by the shared Kiota RequestAdapter.
-/// </summary>
-public BatchRequestBuilder Batch =>
-_batch ??= new BatchRequestBuilder(RequestAdapter);
+    private BatchRequestBuilder? _batch;
+
+    /// <summary>
+    /// Microsoft Graph batching helper backed by the shared Kiota RequestAdapter.
+    /// </summary>
+    public BatchRequestBuilder Batch => _batch ??= new BatchRequestBuilder(RequestAdapter);
 }
 ```
 ```csharp

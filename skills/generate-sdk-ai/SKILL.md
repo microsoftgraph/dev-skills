@@ -1,9 +1,9 @@
 ---
 name: generate-sdk-ai
 description: |
-    USE FOR: Generate a minimal, purpose-built, AI-generated SDK for Microsoft Graph given an endpoint path and target language.
+    USE FOR: Generate a minimal, purpose-built, AI-generated SDK for Microsoft Graph given an endpoint path and target language (C# or Python).
     DO NOT USE FOR: Kiota-generated SDK clients.
-    INVOKES: none.
+    INVOKES: None.
 ---
 
 # Graph API Helper
@@ -39,6 +39,9 @@ GraphClient/
 ```
 ## 3. Select and fill in Relevant Models and Request Builders
 Go back to the endpoint documentation to select the essential models (and its parent classes) that will be used for the endpoint and the use case. Load `references/<LANGUAGE>.md` for language guidance: [CSharp](references/CSHARP.md), [Python](references/PYTHON.md).
+
+## 4. Fill in Request Builders
+Implement the request builders for the selected endpoints using the normalized JSON schema, following the language reference guidance.
 
 ## 5. Clean json output
 Delete the json output file created with the script to maintain a clean workspace.

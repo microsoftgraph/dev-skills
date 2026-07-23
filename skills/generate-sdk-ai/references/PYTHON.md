@@ -42,7 +42,7 @@ class Event(OutlookItem, Parsable):
 ```
 
 ## Graph Service Client specification
-- Register the serialization and desearialization factories
+- Register the serialization and deserialization factories
 ```python
 from kiota_abstractions.api_client_builder import (
     enable_backing_store_for_serialization_writer_factory,
