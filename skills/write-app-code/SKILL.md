@@ -25,7 +25,7 @@ Verify SDK exports with a minimal compiling sample (auth + one Graph call).
 ## CRUD Operations and Query Parameters
 - Use `select` to return only required properties.
 - For search, prefer `POST /search/query` with a complex body.
-- For directory-derived resources, `$count` needs an advanced query; set `Headers.Add("ConsistencyLevel", "eventual")` for subsequent pages.
+- For directory-derived resources, `$count` needs an advanced query; set the `ConsistencyLevel: eventual` request header for subsequent pages.
 - Generated query-parameter fields are not always valid per endpoint; verify supported params in the API reference.
 - Docs: [Query Params](https://learn.microsoft.com/en-us/graph/query-parameters)
 

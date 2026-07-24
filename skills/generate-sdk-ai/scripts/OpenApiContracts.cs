@@ -1,7 +1,7 @@
 #nullable enable
 
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
-
 internal sealed record NormalizedOpenApiDocument(
     string Source,
     string? Title,
