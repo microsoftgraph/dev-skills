@@ -20,7 +20,7 @@ Run the script `scripts\Program.csx` contained in the skill.
 dotnet tool install -g dotnet-script
 ```
 ```powershell
-dotnet script .\scripts\Program.csx --openapi <url> --path-prefix <path> --normalized-json .\<endpoint>.json
+dotnet script .\scripts\Program.csx -- --openapi "https://aka.ms/msgraph/dev-skills/openapi-<v1/beta>" --path-prefix <path> --normalized-json .\<endpoint>.json
 ```
 Use the JSON file contained in `--normalized-json` to write the API client. Wait until the script finishes to continue.
 

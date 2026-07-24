@@ -10,7 +10,7 @@
 |--------|-----------------|----------|---------------|
 |CSharp|.NET console, ASP.NET Core|✅|✅|
 |Python|Console, Flask SPA, Django|✅|✅|
-|Typescript|Console, React, Angular|✅|❌|
+|Typescript|Console, React, Angular|✅|✅|
 
 ## Run plugin
 Once inside a session, install the plugin:
@@ -44,6 +44,16 @@ Migrate the application contained in this folder to use modular SDK with Kiota.
 ```
 Change this app to the SDK for an ai-generated client in this app.
 ```
+
+## Kiota vs AI-generated SDK
+Both approaches produce production-quality code. Their key differences are summarized below.
+| Feature | Kiota SDK | AI-generated SDK |
+|---------|-----------|------------------|
+| Intended use | Extensible, complete clients for an endpoint | Scoped clients for an endpoint |
+| Client size | Larger; includes full model graph | Smaller; includes only required models |
+| Generation time | Faster | Slower |
+| Token consumption | Higher input tokens | Higher output tokens |
+| Client updates | Supported via `kiota update` | Requires regeneration |
 
 ## Evals with Waza
 Evals are conducted with [Waza](https://github.com/microsoft/waza). The `/evals` folder contains evaluation tasks, schemas, scripts, and results. 

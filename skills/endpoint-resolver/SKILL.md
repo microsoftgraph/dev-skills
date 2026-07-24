@@ -19,7 +19,7 @@ Based on the use case and authentication context, determine the exact Microsoft 
 2. Find the exact method page in Microsoft Graph docs, using anchor links #permissions and #http-request. Use [Examples](references/EXAMPLES.md) only as lookup starters.
 3. Copy endpoint from HTTP request section.
 4. Select the least-privileged permission from Permissions section.
-5. Confirm admin consent requirement in [Permissions reference](https://aka.ms/msgraph/dev-skills/permissions-reference#<perm-without-dots>).
+5. Confirm admin consent requirement in [Permissions reference](https://aka.ms/msgraph/dev-skills/permissions-reference#<perm-anchor>). Build `<perm-anchor>` from the permission name with the following rule: lowercase, remove dots, keep hyphens. Ex: `AuditLogsQuery-CRM.Read.All` → `#auditlogsquery-crmreadall`
 6. Check for narrower alternatives and keep the minimum set of permissions.
 
 ## Validation and safety checks

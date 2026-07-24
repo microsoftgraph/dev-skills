@@ -13,9 +13,13 @@ Verify Kiota is installed:
 ```bash
 kiota --version
 ```
-If missing, install globally:
+If missing, install as a global .NET tool:
 ```bash
 dotnet tool install --global Microsoft.OpenApi.Kiota
+```
+Make sure that it is up to the latest version:
+```bash
+dotnet tool update --global Microsoft.OpenApi.Kiota
 ```
 
 ## API endpoints in Kiota

@@ -391,7 +391,7 @@ internal sealed class OpenApiIngestor
                 Type: schemaReference.Type?.ToString(),
                 Format: schemaReference.Format,
                 Description: schemaReference.Description ?? schemaReference.Target?.Description,
-                IsNullable: schemaReference.Target?.Nullable ?? false,
+                IsNullable: schemaReference.Target?.Type?.HasFlag(JsonSchemaType.Null) ?? false,
                 ReferenceId: schemaReference.Reference?.Id,
                 EnumValues: ExtractEnumValues(schemaReference.Enum),
                 RequiredProperties: [],
