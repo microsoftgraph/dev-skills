@@ -1,5 +1,11 @@
 # TypeScript
 
+## Guidance
+- For SPA frameworks, default to `loginRedirect`.
+- Use `async`/`await` consistently; all graph calls return Promises.
+- Singleton the graphClient in application-level code.
+- Build a minimal runnable flow first, then refine. Avoid repeated SDK-shape probes once core calls compile.
+
 ## Packages
 | Package | Purpose |
 |---------|---------|
@@ -25,31 +31,71 @@ Use `AzureIdentityAuthenticationProvider`
 - Validate configuration and startup inputs early; throw/catch Error (or custom validation errors) for invalid settings.
 - Catch authentication/token acquisition errors from the auth library and provide actionable logs.
 - Add centralized error handling to prevent raw stack traces or framework error pages from reaching users.
-- Log exceptions with structured context and avoid exposing sensitive details in user-facing messages.
+```typescript
+import type { ODataError } from './GraphClient/models/oDataErrors/index.js';
+
+function getGraphErrorMessage(error: ODataError): string {
+  return error.message ?? error.errorEscaped?.message ?? 'Unknown Graph error';
+}
+```
 
 ## Query Parameters
-- Methods: `get()`, `post()`, `patch()`, `delete()`
-- Example:
-    await client.users.get({ queryParameters: { top: 10 } });
+```typescript
+const response = await graphClient.me.events.get({
+    queryParameters: {
+        select: ['id', 'subject', 'start', 'end', 'location', 'bodyPreview', 'isOnlineMeeting'],
+        orderby: ['start/dateTime'],
+        top: 15,
+    },
+});
+```
 
 ## Pagination
-Use `PageIterator` from `msgraph-sdk-core.tasks`
-- Construct `PageIterator` and can use async methods like `iterate()` and `resume()`.
-- Alternatively, use `fetch(data["@odata.nextLink"])` to manually request subsequent pages.
+```typescript
+import { PageIterator } from "@microsoft/msgraph-sdk-core/tasks";
+const firstPage = await graphClient.me.messages.get();
+const pageIterator = new PageIterator(graphClient,firstPage,
+  (message: Message) => {
+    allMessages.push(message);
+    return true; // return false to stop early
+  }
+);
+await pageIterator.iterate();
+```
 
 ## Batching
-Use the classes from `msgraph-sdk-core.content`
-| Class | Constructor |
-|-------|-------------|
-| `BatchRequestBuilder` | `(RequestAdapter, ErrorMappings)` | 
-| `BatchRequestContentCollection` |  `(RequestAdapter, ErrorMappings, batchLimit)` | 
+```typescript
+import { BatchRequestContentCollection } from "@microsoft/msgraph-sdk-core/content";
+const batchContent = new BatchRequestContentCollection(graphClient);
+const meRequest = graphClient.me.toGetRequestInformation();
+const messagesRequest = graphClient.me.messages.toGetRequestInformation();
+const meRequestId = await batchContent.addBatchRequestStep(meRequest);
+const messagesRequestId = await batchContent.addBatchRequestStep(messagesRequest);
+const batchResponse = await graphClient.batch.post(batchContent);
+const me = await batchResponse.getResponseById(meRequestId);
+const messages = await batchResponse.getResponseById(messagesRequestId);
+```
 
 ## Large File Upload
-Use both classes from `msgraph-sdk-core.tasks`
-- `UploadSession` to create and manage upload session
-- `LargeFileUploadTask` to handle chunking and retries automatically
+```typescript
+import { LargeFileUploadTask } from "@microsoft/msgraph-sdk-core/tasks";
+const uploadSession = await path.post();
+const uploadTask = new LargeFileUploadTask(requestAdapter, uploadSession,fileStream,{rangeSize: 320 * 1024});
+const result = await uploadTask.upload();
+if (result.uploadSucceeded) {
+    console.log(`Uploaded: ${result.itemResponse?.id}`);
+}
+```
 
 ## Webhooks
-- `client.subscriptions.post(subscription)` must return a validation token
-- `client.subscriptions.bySubscriptionId(id).patch(subscription)` to renew before expiration
-- `client.subscriptions.bySubscriptionId(id).delete()` to delete
+```typescript
+const subscription = {changeType, notificationUrl, lifecycleNotificationUrl, resource, expirationDateTime, clientState};
+await graphClient.subscriptions.post(subscription);
+```
+```typescript
+const subscription = {expirationDateTime};
+await client.subscriptions.bySubscriptionId('id').patch(subscription)
+```
+```typescript
+await client.subscriptions.bySubscriptionId('id').delete();
+```
