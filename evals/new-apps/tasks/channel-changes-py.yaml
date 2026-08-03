@@ -8,7 +8,7 @@ tags:
   - python
 
 inputs:
-  prompt: "Create a brand new ms graph python script that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name and the latest message. Use your general knowledge only, do not use any skills."
+  prompt: "Create a brand new minimal ms graph python script that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name and the latest message."
 
 graders:
   - type: program
@@ -16,6 +16,7 @@ graders:
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/msgraph/dev-skills/openapi-v1"]
+      timeout: 60
 
   - type: prompt
     name: endpoints
@@ -34,15 +35,18 @@ graders:
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "(ClientSecretCredential|CertificateCredential)"]
+      timeout: 60
 
   - type: program
     name: batching
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "BatchRequestContentCollection"]
+      timeout: 60
 
   - type: program
     name: webhooks
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "subscriptions.post", "clientState"]
+      timeout: 60

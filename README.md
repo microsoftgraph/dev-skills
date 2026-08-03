@@ -201,4 +201,4 @@ Generated applications can request access to organizational Microsoft 365 data. 
 
 ## License
 
-Copyright (c) Microsoft Corporation. All Rights Reserved. Licensed under the [MIT License](LICENSE.txt). See the [Third Party Notices](THIRD%20PARTY%20NOTICES) for information about third-party dependencies.
+Copyright (c) Microsoft Corporation. All Rights Reserved. Licensed under the [MIT License](LICENSE.txt).

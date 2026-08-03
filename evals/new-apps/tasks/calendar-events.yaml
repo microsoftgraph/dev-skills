@@ -8,7 +8,7 @@ tags:
   - dotnet
 
 inputs:
-  prompt: "Create a dotnet minimal ms graph console app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint."
+  prompt: "Create a minimal dotnet minimal ms graph console app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint."
 
 graders:
   - type: program

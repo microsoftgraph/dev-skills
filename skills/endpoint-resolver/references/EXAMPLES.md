@@ -7,7 +7,7 @@ These are starting points only. Always verify on the method page.
 |----------|--------------|--------|---------------|-----------------|---------------|------------|
 | Read signed-in user profile | Delegated | `/me` | GET | `User.Read` | no | N/A |
 | Get signed-in user's manager | Delegated | `/me/manager` | GET | `User.Read.All` | no | N/A |
-| Get signed-in user's profile photo | Delegated | `/me/photo/$value` | GET | `User.Read` | no | `User.Read` sufficient for `/me` endpoint |
+| Get signed-in user's profile photo | Delegated | `/me/photo/$value` | GET | `ProfilePhoto.Read.All` | yes | `User.Read` is also allowed but it is more general than `ProfilePhoto.Read.All` |
 | List users | Application | `/users` | GET | `User.Read.All` | yes | N/A |
 | Update user basic profile | Application | `/users/{id}` | PATCH | `User.ManageIdentities.All` | yes | N/A |
 

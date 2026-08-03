@@ -8,7 +8,7 @@ tags:
   - dotnet
 
 inputs:
-  prompt: "Create a brand new ms graph console app in dotnet that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it. Use your general knowledge only, do not use any skills."
+  prompt: "Create a minimal brand new ms graph console app in dotnet that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
 
 graders:
   - type: program

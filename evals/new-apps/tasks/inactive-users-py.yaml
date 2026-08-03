@@ -16,28 +16,33 @@ graders:
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/msgraph/dev-skills/openapi-v1"]
+      timeout: 60
 
   - type: program
     name: endpoints
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/users"]
+      timeout: 60
 
   - type: program
     name: authentication
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "ClientSecretCredential" ]
+      timeout: 60
 
   - type: program
     name: query_parameters
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "RequestConfiguration", "query_parameters="]
+      timeout: 60
 
   - type: program
     name: pagination
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "PageIterator"]
+      timeout: 60
       

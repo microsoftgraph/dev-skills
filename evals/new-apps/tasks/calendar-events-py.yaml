@@ -8,7 +8,7 @@ tags:
   - python
 
 inputs:
-  prompt: "Create a python ms graph flask app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint. Use your general knowledge only, do not use any skills."
+  prompt: "Create a python ms graph minimal flask app with interactive browser credentials that views my calendar events, tracks for my calendar changes with delta queries, and allows me to create a calendar event with a large file upload as an attachment. The app must use the beta endpoint."
 
 graders:
   - type: program
@@ -16,28 +16,33 @@ graders:
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/msgraph/dev-skills/openapi-beta"]
+      timeout: 60
 
   - type: program
     name: endpoints
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "/me/events", "/me/events/\\*/attachments/createUploadSession"]
+      timeout: 60
 
   - type: program
     name: authentication
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "InteractiveBrowserCredential"]
+      timeout: 60
 
   - type: program
     name: large_files
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "LargeFileUploadTask"]
+      timeout: 60
 
   - type: program
     name: delta_query
     config:
       command: "python3"
       args: ["evals/scripts/regexp-grader.py", "**/*.py", "delta"]
+      timeout: 60
 

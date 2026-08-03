@@ -8,7 +8,7 @@ tags:
   - typescript
 
 inputs:
-  prompt: "Create a brand new ms graph console app with typescript that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name and the latest message. Use your general knowledge only, do not use any skills."
+  prompt: "Create a minimal brand new ms graph console app with typescript that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name and the latest message."
 
 graders:
   - type: program
