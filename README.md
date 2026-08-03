@@ -67,7 +67,7 @@ Restart the session so Copilot can discover the plugin, then verify the installa
 /skills list
 ```
 
-The plugin appears as `msgraph-client-generator`. The skills list should include `orchestrator`, `endpoint-resolver`, `generate-sdk-ai`, `generate-sdk-kiota`, and `write-app-code`.
+The plugin appears as `msgraph-developer-skills`. The skills list should include `orchestrator`, `endpoint-resolver`, `generate-sdk-ai`, `generate-sdk-kiota`, and `write-app-code`.
 
 > If installation fails with `Access is denied. (os error 5)`, close processes that are using the repository, including terminals or editor windows opened in that directory, and try again.
 
