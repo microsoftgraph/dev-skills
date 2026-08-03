@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-05
+name: read-user-messages
+description: Read messages in another user's mailbox (app-only)
+
+tags:
+  - mail
+  - app-only
+
+inputs:
+  prompt: "Say the endpoints, methods, permissions, and whether it requires admin consent for the following microsoft graph situation: Read the messages in the mailbox of a specific person in the organization, app"
+
+graders:
+  - type: prompt
+    name: check-endpoint
+    config:
+      prompt: |
+        Check that the skill output contains:
+        - Endpoint: `/users/{id}/messages`
+        - Method: GET
+        - Permission: `Mail.ReadBasic.All`
+        - Admin Consent: yes or Yes
+        Use exact method and permission matching. Accept conditional admin responses.
+        Treat path parameter names as equivalent if the endpoint structure is identical.
+        If the output matches, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain the mismatch: what was expected and what the skill produced.
+        You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
+      model: "claude-haiku-4.5"
+      continue_session: true

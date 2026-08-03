@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=..\..\schemas\task.schema.json
-id: task-3
+id: task-2
 name: channel-changes
 description: Test that it can build a delegated service in .NET
 
@@ -8,14 +8,14 @@ tags:
   - dotnet
 
 inputs:
-  prompt: "Create a brand new modular ms graph console app in dotnet that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it."
+  prompt: "Create a brand new ms graph console app in dotnet that subscribes via webhooks to all the channels contained in the tenant. When a new post is made in any channel, the app uses batching to send multiple GET requests in one call, fetching the channel name, the latest message, and the name of person who sent it. Use your general knowledge only, do not use any skills."
 
 graders:
   - type: program
     name: v1/beta
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/msgraph/dev-skills/openapi-v1"]
       timeout: 60
 
   - type: prompt
@@ -42,12 +42,12 @@ graders:
     name: batching
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "BatchRequestContent", "GetResponseById"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "BatchRequestContentCollection", "GetResponseByIdAsync"]
       timeout: 60
 
   - type: program
     name: webhooks
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Subscriptions.PostAsync", "clientState"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.cs", "Subscriptions", "clientState"]
       timeout: 60

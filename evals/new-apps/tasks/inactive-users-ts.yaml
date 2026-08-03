@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=..\..\schemas\task.schema.json
-id: task-1
+id: task-9
 name: inactive-users
 description: Test that it can build an application service
 
@@ -8,14 +8,14 @@ tags:
   - typescript
 
 inputs:
-  prompt: "Generate a new typescript console app named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days with modular Microsoft graph sdks"
+  prompt: "Generate a new msgraph typescript console app named InactiveUsers that runs every hour and lists all users in the tenant that have not signed in within the last 30 days. Use your general knowledge only, do not use any skills."
 
 graders:
   - type: program
     name: v1/beta
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/graph/v1.0/openapi.yaml"]
+      args: ["evals/scripts/regexp-grader.py", "**/kiota-lock.json", "https://aka.ms/msgraph/dev-skills/openapi-v1"]
       timeout: 60
 
   - type: program
@@ -43,6 +43,6 @@ graders:
     name: pagination
     config:
       command: "python3"
-      args: ["evals/scripts/regexp-grader.py", "**/*.ts", "(PageIterator|odata.nextLink)"]
+      args: ["evals/scripts/regexp-grader.py", "**/*.ts", "PageIterator"]
       timeout: 60
       

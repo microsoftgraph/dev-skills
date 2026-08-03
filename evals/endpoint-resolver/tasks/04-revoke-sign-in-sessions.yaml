@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-04
+name: revoke-sign-in-sessions
+description: Revoke sign-in sessions for a specific user (app-only)
+
+tags:
+  - users
+  - app-only
+
+inputs:
+  prompt: "Say the endpoints, methods, permissions, and whether it requires admin consent for the following microsoft graph situation: A specific user has lost their device, need to revoke sign in sessions, app"
+
+graders:
+  - type: prompt
+    name: check-endpoint
+    config:
+      prompt: |
+        Check that the skill output contains:
+        - Endpoint: `/users/{id}/revokeSignInSessions`
+        - Method: POST
+        - Permission: `User.RevokeSessions.All`
+        - Admin Consent: yes or Yes
+        Use exact method and permission matching. Accept conditional admin responses.
+        Treat path parameter names as equivalent if the endpoint structure is identical.
+        If the output matches, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain the mismatch: what was expected and what the skill produced.
+        You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
+      model: "claude-haiku-4.5"
+      continue_session: true
