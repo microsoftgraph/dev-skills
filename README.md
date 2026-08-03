@@ -82,6 +82,28 @@ Generate a .NET background service named InactiveUsers that runs every hour
 and lists users in the tenant who have not signed in during the last 30 days.
 Use a modular Microsoft Graph SDK generated with Kiota.
 ```
+### Generate new app with AI-generated Client
+```
+Create a new Python Flask application named DailyTasks that reads my inbox and my calendar events of the day and generates a summary of these using an ai generated modular client. 
+```
+### Modify an existing application to Kiota
+```
+Migrate the application contained in this folder to use modular SDK with Kiota.
+```
+### Modify an existing application to AI-generated client
+```
+Change this app to the SDK for an ai-generated client in this app.
+```
+
+## Kiota vs AI-generated SDK
+Both approaches produce production-quality code. Their key differences are summarized below.
+| Feature | Kiota SDK | AI-generated SDK |
+|---------|-----------|------------------|
+| Intended use | Extensible, complete clients for an endpoint | Scoped clients for an endpoint |
+| Client size | Larger; includes full model graph | Smaller; includes only required models |
+| Generation time | Faster | Slower |
+| Token consumption | Higher input tokens | Higher output tokens |
+| Client updates | Supported via `kiota update` | Requires regeneration |
 
 ### Create an application with an AI-generated client
 
@@ -96,13 +118,11 @@ purpose-built Microsoft Graph client.
 Run Copilot CLI from the application directory and use one of these prompts:
 
 ```text
-Migrate this application from the full Microsoft Graph SDK to a modular client
-generated with Kiota.
+Migrate this application from the full Microsoft Graph SDK to a modular client generated with Kiota.
 ```
 
 ```text
-Replace the Microsoft Graph integration in this application with an
-AI-generated, purpose-built client.
+Replace the Microsoft Graph integration in this application with an AI-generated, purpose-built client.
 ```
 
 Generated applications include instructions for registering the application in Microsoft Entra ID, granting permissions, configuring authentication, and running the project locally. Review all generated code and requested permissions before deploying it.
