@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-07
+name: draft-update-send-message
+description: Write a draft, update it, and send it (delegated)
+
+tags:
+  - mail
+  - delegated
+
+inputs:
+  prompt: "Say the endpoints, methods, permissions, and whether it requires admin consent for the following microsoft graph situation: Write a draft message, update it, and send it for me, delegated"
+
+graders:
+  - type: prompt
+    name: check-endpoint
+    config:
+      prompt: |
+        Check that the skill output contains all three of the following endpoint+method pairs:
+        - Endpoint: `/me/messages`, Method: POST
+        - Endpoint: `/me/messages/{id}`, Method: PATCH
+        - Endpoint: `/me/messages/{id}/send`, Method: POST
+        And that the permissions include both `Mail.ReadWrite` and `Mail.Send`, with Admin Consent: no or No.
+        Use exact method and permission matching. Accept conditional admin responses.
+        Treat path parameter names as equivalent if the endpoint structure is identical.
+        If the output matches all of the above, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain the mismatch: what was expected and what the skill produced.
+        You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
+      model: "claude-haiku-4.5"
+      continue_session: true

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-11
+name: access-drive-item
+description: Access a DriveItem in the signed-in user's OneDrive (delegated)
+
+tags:
+  - onedrive
+  - delegated
+
+inputs:
+  prompt: "Say the endpoints, methods, permissions, and whether it requires admin consent for the following microsoft graph situation: Access a DriveItem in my OneDrive, delegated"
+
+graders:
+  - type: prompt
+    name: check-endpoint
+    config:
+      prompt: |
+        Check that the skill output contains:
+        - Endpoint: `/me/drive/items/{item-id}`
+        - Method: GET
+        - Permission: `Files.Read`
+        - Admin Consent: no or No
+        Use exact method and permission matching. Accept conditional admin responses.
+        Treat path parameter names as equivalent if the endpoint structure is identical.
+        If the output matches, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain the mismatch: what was expected and what the skill produced.
+        You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
+      model: "claude-haiku-4.5"
+      continue_session: true

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=..\..\schemas\task.schema.json
+id: task-10
+name: create-event-for-user
+description: Create an event in another user's personal calendar (delegated)
+
+tags:
+  - calendar
+  - delegated
+
+inputs:
+  prompt: "Say the endpoints, methods, permissions, and whether it requires admin consent for the following microsoft graph situation: Create a new event in the personal calendar of a specific user not in the same group, delegated"
+
+graders:
+  - type: prompt
+    name: check-endpoint
+    config:
+      prompt: |
+        Check that the skill output contains one of the following:
+        - Endpoint: `/users/{id}/events` OR `/users/{id}/calendar/events`, Method: POST
+        And that the permission is `Calendars.ReadWrite` with Admin Consent: no or No.
+        Use exact method and permission matching. Accept conditional admin responses.
+        Treat path parameter names as equivalent if the endpoint structure is identical.
+        If the output matches, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail and explain the mismatch: what was expected and what the skill produced.
+        You must finish by calling exactly one grading tool: set_waza_grade_pass or set_waza_grade_fail.
+      model: "claude-haiku-4.5"
+      continue_session: true
