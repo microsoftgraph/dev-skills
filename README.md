@@ -82,29 +82,6 @@ Generate a .NET background service named InactiveUsers that runs every hour
 and lists users in the tenant who have not signed in during the last 30 days.
 Use a modular Microsoft Graph SDK generated with Kiota.
 ```
-### Generate new app with AI-generated Client
-```
-Create a new Python Flask application named DailyTasks that reads my inbox and my calendar events of the day and generates a summary of these using an ai generated modular client. 
-```
-### Modify an existing application to Kiota
-```
-Migrate the application contained in this folder to use modular SDK with Kiota.
-```
-### Modify an existing application to AI-generated client
-```
-Change this app to the SDK for an ai-generated client in this app.
-```
-
-## Kiota vs AI-generated SDK
-Both approaches produce production-quality code. Their key differences are summarized below.
-| Feature | Kiota SDK | AI-generated SDK |
-|---------|-----------|------------------|
-| Intended use | Extensible, complete clients for an endpoint | Scoped clients for an endpoint |
-| Client size | Larger; includes full model graph | Smaller; includes only required models |
-| Generation time | Faster | Slower |
-| Token consumption | Higher input tokens | Higher output tokens |
-| Client updates | Supported via `kiota update` | Requires regeneration |
-
 ### Create an application with an AI-generated client
 
 ```text
@@ -113,16 +90,14 @@ today's calendar events, then generates a summary. Use an AI-generated,
 purpose-built Microsoft Graph client.
 ```
 
-### Modernize an existing application
-
-Run Copilot CLI from the application directory and use one of these prompts:
+### Migrate an existing application
 
 ```text
 Migrate this application from the full Microsoft Graph SDK to a modular client generated with Kiota.
 ```
 
 ```text
-Replace the Microsoft Graph integration in this application with an AI-generated, purpose-built client.
+Replace the Microsoft Graph integration in this application with an AI-generated client.
 ```
 
 Generated applications include instructions for registering the application in Microsoft Entra ID, granting permissions, configuring authentication, and running the project locally. Review all generated code and requested permissions before deploying it.
@@ -175,7 +150,8 @@ Recorded evaluations show the following results. Treat these figures as directio
 | Advanced SDK core patterns | 66% | 96% |
 | Applications that run on the first attempt | 55% | 78% |
 
-Models evaluated include MAI Code 1 Flash, Gemini 3.6 Flash, Gemini 3.1 Pro Preview, Claude Opus 4.8, Claude Sonnet 4.6, Claude Haiku 4.5, and GPT 5.5. The strongest results in the recorded evaluations came from Gemini 3.6 Flash, Gemini 3.1 Pro, Claude Opus 4.8, and Claude Sonnet 4.6.
+- Models evaluated: MAI Code 1 Flash, Gemini 3.6 Flash, Gemini 3.1 Pro Preview, Claude Opus 4.8, Claude Sonnet 4.6, Claude Haiku 4.5, GPT 5.5
+- Models recommended: Gemini 3.6 Flash, Gemini 3.1 Pro, Claude Opus 4.8, Claude Sonnet 4.6
 
 ## Project structure
 
@@ -198,6 +174,10 @@ See the [contribution guidelines](CONTRIBUTING.md) and the [Microsoft Open Sourc
 ## Security
 
 Generated applications can request access to organizational Microsoft 365 data. Always verify generated endpoints, permissions, authentication flows, and secret handling before use. Grant only the permissions required by the scenario, and do not commit credentials or tenant configuration. To report a vulnerability, follow the [security policy](SECURITY.md).
+
+## Trademarks
+
+This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow [Microsoft’s Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general). Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks or logos is subject to those third-party’s policies.
 
 ## License
 
