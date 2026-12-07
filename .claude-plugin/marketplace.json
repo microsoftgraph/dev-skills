@@ -1,0 +1,21 @@
+{
+  "name": "microsoftgraph-dev-skills",
+  "owner": {
+    "name": "Microsoft Graph",
+    "url": "https://github.com/microsoftgraph"
+  },
+  "description": "Agent skills for building and modernizing Microsoft Graph applications.",
+  "plugins": [
+    {
+      "name": "msgraph-developer-skills",
+      "source": "./",
+      "description": "Build and modernize Microsoft Graph applications with minimal, purpose-built API clients.",
+      "category": "development",
+      "tags": [
+        "microsoft-graph",
+        "agent-skills",
+        "sdk"
+      ]
+    }
+  ]
+}

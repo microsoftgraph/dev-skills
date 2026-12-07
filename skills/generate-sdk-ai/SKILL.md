@@ -4,6 +4,7 @@ description: |
     USE FOR: Generate a minimal, purpose-built, AI-generated SDK for Microsoft Graph given an endpoint path and target language (C#, Python, Typescript).
     DO NOT USE FOR: Kiota-generated SDK clients.
     INVOKES: None.
+license: MIT
 ---
 
 # Graph API Helper

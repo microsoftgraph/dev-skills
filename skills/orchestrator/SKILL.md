@@ -4,6 +4,7 @@ description: |
   USE FOR: Generate, change, or extend modular, minimal Microsoft Graph SDK apps for a use case. Identify requirements, resolve endpoints, generate SDK, write app code, and provide run instructions.
   DO NOT USE FOR: Non-Microsoft Graph scenarios.
   INVOKES: endpoint-resolver, generate-sdk-kiota, generate-sdk-ai, write-app-code.
+license: MIT
 ---
 
 # Orchestrator

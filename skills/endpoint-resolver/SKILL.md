@@ -4,6 +4,7 @@ description: |
   USE FOR: Determine the exact Microsoft Graph endpoints and least-privileged permissions needed for a use case and auth context. Identify operation, find docs, copy endpoint, validate permission, and return table with endpoints and permissions.
   DO NOT USE FOR: Non-Microsoft Graph scenarios.
   INVOKES: None.
+license: MIT
 ---
 
 # Determine API paths and permissions
