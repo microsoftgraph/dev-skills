@@ -4,6 +4,7 @@ description: |
   USE FOR: Write app code with the generated SDK: validate exports, implement auth, and apply patterns.
   DO NOT USE FOR: Non-Microsoft Graph scenarios.
   INVOKES: None.
+license: MIT
 ---
 
 # SDK API validation

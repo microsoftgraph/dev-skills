@@ -41,7 +41,10 @@ flowchart LR
 
 ## Prerequisites
 
-- [GitHub Copilot CLI](https://github.com/features/copilot/cli/), available with all Copilot plans
+- One of the supported agent hosts:
+  - [GitHub Copilot CLI](https://github.com/features/copilot/cli/), available with all Copilot plans
+  - [Claude Code](https://code.claude.com/docs/en/overview)
+  - [GitHub CLI](https://cli.github.com/) 2.90.0 or later for standalone skill installation
 - A Microsoft Entra tenant and permission to create or use an app registration
 - The toolchain for your target language
 - [.NET SDK](https://dotnet.microsoft.com/download) and [Kiota](https://learn.microsoft.com/openapi/kiota/install) for the default Kiota workflow
@@ -54,7 +57,15 @@ dotnet tool install --global Microsoft.OpenApi.Kiota
 
 ## Installation
 
-Start a Copilot CLI session, then install this repository as a plugin:
+### GitHub Copilot CLI
+
+Install the plugin directly from GitHub:
+
+```bash
+copilot plugin install microsoftgraph/dev-skills
+```
+
+For local development, start a Copilot CLI session and install the repository path:
 
 ```text
 /plugin install <path-to-this-repository>
@@ -70,6 +81,24 @@ Restart the session so Copilot can discover the plugin, then verify the installa
 The plugin appears as `msgraph-developer-skills`. The skills list should include `orchestrator`, `endpoint-resolver`, `generate-sdk-ai`, `generate-sdk-kiota`, and `write-app-code`.
 
 > If installation fails with `Access is denied. (os error 5)`, close processes that are using the repository, including terminals or editor windows opened in that directory, and try again.
+
+### Claude Code
+
+Add this repository as a marketplace, then install the plugin:
+
+```bash
+claude plugin marketplace add microsoftgraph/dev-skills
+claude plugin install msgraph-developer-skills@microsoftgraph-dev-skills
+```
+
+### Standalone skills
+
+Use GitHub CLI to install every skill for GitHub Copilot or Claude Code without installing the plugin:
+
+```bash
+gh skill install microsoftgraph/dev-skills --all --agent github-copilot --scope user
+gh skill install microsoftgraph/dev-skills --all --agent claude-code --scope user
+```
 
 ## Usage
 
@@ -157,7 +186,9 @@ Recorded evaluations show the following results. Treat these figures as directio
 
 ```text
 .
-|-- .github/plugin/       # Copilot CLI plugin manifest
+|-- plugin.json           # Portable Agent Plugins 1.0 manifest
+|-- .github/plugin/       # Legacy Copilot CLI plugin manifest
+|-- .claude-plugin/       # Claude Code plugin and marketplace manifests
 |-- skills/               # Skill instructions, references, and scripts
 |   |-- orchestrator/
 |   |-- endpoint-resolver/

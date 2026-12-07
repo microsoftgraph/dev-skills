@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "msgraph-developer-skills",
+  "version": "1.0.0",
+  "description": "Build and modernize Microsoft Graph applications with minimal, purpose-built API clients.",
+  "author": {
+    "name": "Sergio Lopez",
+    "email": "t-sergiolo@microsoft.com"
+  },
+  "repository": "https://github.com/microsoftgraph/dev-skills",
+  "license": "MIT",
+  "keywords": [
+    "microsoft-graph",
+    "agent-skills",
+    "sdk"
+  ]
+}
